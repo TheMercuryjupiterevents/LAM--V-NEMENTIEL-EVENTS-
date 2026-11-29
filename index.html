@@ -2379,7 +2379,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <script>
 function showEventForm(target){
-  var ids=['prestigeForm','privateForm','corporateForm','kidsForm','minorForm','charcuterieForm','weddingForm','coutureForm','cuisineForm','decorationForm','patisserieForm','locationForm','modificationForm','menuCreatorForm'];
+  var ids=['photographyForm','prestigeForm','privateForm','corporateForm','kidsForm','minorForm','charcuterieForm','weddingForm','coutureForm','cuisineForm','decorationForm','patisserieForm','locationForm','modificationForm','menuCreatorForm'];
   ids.forEach(function(id){var panel=document.getElementById(id);if(panel)panel.hidden=(id!==target);});
   document.querySelectorAll('[data-show-form]').forEach(function(button){
     var active=button.getAttribute('data-show-form')===target;
