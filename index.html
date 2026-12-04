@@ -1032,6 +1032,26 @@ input,select,textarea{font-family:'Montserrat',Arial,sans-serif!important}
 }
 </style>
 
+<style id="lam-cuisine-form-clean-update">
+#cuisineForm{scroll-margin-top:90px}
+#cuisineForm>.card:first-child{border:1px solid #e6d8bd!important;background:linear-gradient(135deg,#fffdf8,#fff)!important;padding:clamp(18px,3vw,28px)!important}
+#cuisineForm>.card:first-child .num{color:#c8102e!important;font-weight:800;letter-spacing:.14em}
+#cuisineForm>.card:first-child h3{font:500 clamp(1.35rem,3vw,2rem)/1.2 Georgia,serif!important;color:#202020!important;letter-spacing:.035em}
+#cuisineForm .lam-cuisine-visual img{max-width:min(100%,360px)!important;max-height:340px!important;object-fit:contain!important;background:#fff!important;padding:6px!important}
+#cuisineForm form.form{border:1px solid #e6d8bd!important;border-radius:14px!important;padding:clamp(16px,3vw,30px)!important;background:#fff!important;box-shadow:0 10px 30px #39230b0a!important}
+#cuisineForm .form-section{padding:22px 0!important;border-top:1px solid #eee6d9!important}
+#cuisineForm .form-section h3{color:#a81724!important;font:700 .98rem/1.4 Arial, sans-serif!important;letter-spacing:.045em!important;margin-bottom:14px!important}
+#cuisineForm .field label{color:#282522!important;font-size:.76rem!important;letter-spacing:.035em!important}
+#cuisineForm .field input,#cuisineForm .field select,#cuisineForm .field textarea{border:1px solid #d9cdb9!important;border-radius:8px!important;background:#fff!important;min-height:46px!important}
+#cuisineForm .field textarea{min-height:105px!important}
+#cuisineForm .field input:focus,#cuisineForm .field select:focus,#cuisineForm .field textarea:focus{border-color:#c8102e!important;box-shadow:0 0 0 3px #c8102e12!important}
+#cuisineForm .payment-policy-inline{padding:18px!important;border:1px solid #e4d4af!important;border-left:5px solid #c8102e!important;border-radius:10px!important;background:#fffaf0!important;margin:0 0 20px!important}
+#cuisineForm .payment-policy-inline-title{color:#a81724!important;font-weight:800!important;letter-spacing:.07em!important}
+#cuisineForm .payment-policy-inline p{color:#403a32!important;line-height:1.7!important}
+#cuisineForm button[type=submit]{min-height:50px!important;padding:14px 26px!important;background:#c8102e!important;border:1px solid #c8102e!important;border-radius:999px!important;color:#fff!important;font-weight:700!important;letter-spacing:.06em!important}
+#cuisineForm button[type=submit]:hover{background:#9f1025!important}
+@media(max-width:680px){#cuisineForm form.form{padding:16px!important}#cuisineForm .form-section{padding:18px 0!important}#cuisineForm .fieldgrid{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 
@@ -2099,9 +2119,9 @@ input,select,textarea{font-family:'Montserrat',Arial,sans-serif!important}
  <div class="card" style="margin-bottom:18px"><div class="num">FORMULAIRE 07 · CUISINE & SERVICE TRAITEUR</div><h3>VOTRE PROJET CULINAIRE AVEC LAM</h3><p class="lead">Ce formulaire concerne les repas, menus, buffets et prestations de restauration. Pour les planches apéritives et bouchées cocktail, choisissez le formulaire Charcuterie & Cocktails.</p></div>
  <figure class="lam-cuisine-visual" style="margin:18px 0 24px;text-align:center"><img src="assets/lam-cuisine-traiteur.jpg" alt="Présentation de LAM Cuisine & Service Traiteur : cheffe, ustensiles, vaisselle et paniers de service" loading="lazy" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border-radius:14px"></figure>
  <form class="form" action="https://formsubmit.co/infolamevenementiels@gmail.com" method="POST" enctype="multipart/form-data">
-<div class="payment-policy-inline" role="note" aria-label="Politique d’annulation">
-  <div class="payment-policy-inline-title">POLITIQUE D’ANNULATION</div>
-  <p><strong>Annulation :</strong> en cas d’annulation par le client, des frais d’annulation équivalents à <strong>2 % du montant total du contrat signé</strong> seront retenus par LAM ÉVÉNEMENTIEL &amp; EVENT, conformément aux conditions contractuelles.</p>
+<div class="payment-policy-inline" role="note" aria-label="Politique de réservation, de paiement et d’annulation">
+  <div class="payment-policy-inline-title">POLITIQUE DE RÉSERVATION, DE PAIEMENT ET D’ANNULATION</div>
+  <p><strong>Acompte de 70 % :</strong> requis pour confirmer la réservation et bloquer la date. <strong>Solde de 30 % :</strong> payable au plus tard 7 jours avant l’événement. En cas d’annulation par le client, des frais équivalents à <strong>2 % du montant total du contrat signé</strong> seront retenus par LAM ÉVÉNEMENTIEL &amp; EVENTS. L’acompte n’est pas équivalent au coût de la décoration.</p>
 </div>
   <input type="hidden" name="_subject" value="DEMANDE CUISINE & SERVICE TRAITEUR — LAM ÉVÉNEMENTIEL & EVENT"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="Département" value="Cuisine & Service traiteur"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
   <div class="form-section"><h3>01 — Responsable de la demande</h3><div class="fieldgrid">
@@ -2135,7 +2155,26 @@ input,select,textarea{font-family:'Montserrat',Arial,sans-serif!important}
    <div class="field"><label>Nombre de serveurs souhaité</label><input type="number" name="Nombre de serveurs" min="0"></div>
    <div class="field"><label>Accès / stationnement pour livraison</label><input name="Accès livraison"></div>
   </div></div>
-  <div class="form-section"><h3>05 — Budget et précisions</h3><div class="fieldgrid">
+  <div class="form-section"><h3>05 — Quantités, portions et organisation du service</h3>
+   <p class="small">Ces précisions aident notre équipe à estimer les quantités, le personnel et le matériel nécessaires. Les quantités finales seront confirmées dans le devis.</p>
+   <div class="fieldgrid">
+    <div class="field"><label>Nombre de repas complets à prévoir</label><input type="number" name="Nombre de repas complets" min="0" placeholder="Ex. : 120"></div>
+    <div class="field"><label>Nombre de repas enfants</label><input type="number" name="Nombre de repas enfants" min="0" placeholder="Ex. : 15"></div>
+    <div class="field"><label>Nombre de portions végétariennes / véganes</label><input type="number" name="Portions végétariennes ou véganes" min="0"></div>
+    <div class="field"><label>Nombre de portions avec régime spécial</label><input type="number" name="Portions régime spécial" min="0"></div>
+    <div class="field"><label>Quantité de bouchées / pièces cocktail</label><input type="text" name="Quantité bouchées cocktail" placeholder="Ex. : 6 pièces par personne / 300 pièces"></div>
+    <div class="field"><label>Quantité de desserts / pâtisseries</label><input type="text" name="Quantité desserts et pâtisseries" placeholder="Ex. : 1 dessert par personne"></div>
+    <div class="field"><label>Boissons souhaitées</label><input type="text" name="Boissons souhaitées" placeholder="Jus naturels, eau, soda, cocktail sans alcool…"></div>
+    <div class="field"><label>Quantité ou nombre de boissons</label><input type="text" name="Quantité boissons" placeholder="Ex. : 2 boissons par personne"></div>
+    <div class="field"><label>Heure souhaitée pour le montage / installation</label><input type="time" name="Heure montage installation"></div>
+    <div class="field"><label>Heure souhaitée pour le démontage / récupération</label><input type="time" name="Heure démontage récupération"></div>
+    <div class="field"><label>Nombre de cuisiniers / aides souhaité</label><input type="number" name="Nombre cuisiniers et aides" min="0"></div>
+    <div class="field"><label>Nombre de serveurs souhaité (confirmation)</label><input type="number" name="Nombre serveurs confirmation" min="0"></div>
+    <div class="field full"><label>Matériel complémentaire à prévoir</label><textarea name="Matériel complémentaire" placeholder="Réchauds, chafing dishes, plateaux, pinces, distributeurs de boissons, tables de buffet, nappes, vaisselle, couverts, verres, glacières, etc."></textarea></div>
+    <div class="field full"><label>Consignes de présentation et de service</label><textarea name="Consignes présentation service" placeholder="Disposition du buffet, dressage des assiettes, circulation des serveurs, service par tables, réassort, consignes particulières…"></textarea></div>
+   </div>
+  </div>
+  <div class="form-section"><h3>06 — Budget et précisions</h3><div class="fieldgrid">
    <div class="field"><label>Budget estimé (HTG)</label><input type="number" name="Budget estimé HTG" min="0"></div>
    <div class="field"><label>Budget par personne (si connu, HTG)</label><input type="number" name="Budget par personne HTG" min="0"></div>
    <div class="field full"><label>Autres demandes, références ou instructions</label><textarea name="Autres demandes culinaires"></textarea></div>
