@@ -3522,7 +3522,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <style id="lam-electronic-signature-style">
-.lam-signature{margin:28px 0 18px;padding:18px 0;border-top:1px solid #d8c7a2;color:#263b68}
+.lam-signature{margin:28px 0 18px;padding:18px 0;border-top:1px solid #d8c7a2;color:#263b68}\n.lam-signature{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;clear:both!important}
 .lam-signature h3{font-size:1.05rem;letter-spacing:.08em;color:#263b68;margin:0 0 8px}
 .lam-signature p{font-size:.92rem;line-height:1.55}
 .lam-signature label{display:block;font-weight:600;margin:12px 0 5px}
@@ -3535,40 +3535,59 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 <script id="lam-electronic-signature-script">
-/* Signature par saisie du nom : aucune signature manuscrite n'est demandée. */
+/* Signature électronique par nom saisi — installation sur les formulaires présents et ajoutés dynamiquement. */
 (function(){
- if(window.__lamTypedSignatureInstalled)return;
- window.__lamTypedSignatureInstalled=true;
- Array.from(document.querySelectorAll('form')).forEach(function(form){
-  if(form.dataset.lamSignatureReady==='1'||form.querySelector('#reviewNameTMJE'))return;
-  form.dataset.lamSignatureReady='1';
-  var box=document.createElement('section');
-  box.className='lam-signature';
-  box.innerHTML='<h3>SIGNATURE ÉLECTRONIQUE DU CLIENT</h3>'+
-   '<p>Saisissez votre nom et prénom. Votre nom apparaîtra automatiquement ci-dessous comme signature de validation. Aucune signature à la main n’est nécessaire.</p>'+
-   '<label>Nom et prénom du client *</label>'+
-   '<input type="text" class="lam-sig-name" name="Nom complet — signature électronique du client" autocomplete="name" required maxlength="120" placeholder="Saisissez votre nom et prénom">'+
-   '<div class="lam-signature-preview" aria-live="polite">Votre nom apparaîtra ici</div>'+
-   '<label class="lam-signature-consent"><input type="checkbox" class="lam-sig-consent" required><span>Je confirme que le nom saisi est le mien, que j’ai lu les informations et conditions de ce formulaire et que je donne mon accord pour transmettre cette demande à LAM.</span></label>'+
-   '<p class="lam-signature-note">La saisie du nom et la validation de cette case constituent une confirmation électronique de votre demande. La date et l’heure seront ajoutées automatiquement lors de l’envoi.</p>';
-  var submit=form.querySelector('button[type="submit"],input[type="submit"]');
-  if(submit)form.insertBefore(box,submit);else form.appendChild(box);
-  var name=box.querySelector('.lam-sig-name');
-  var preview=box.querySelector('.lam-signature-preview');
-  var dateH=document.createElement('input');dateH.type='hidden';dateH.name='Date et heure de validation électronique';form.appendChild(dateH);
-  function updatePreview(){preview.textContent=name.value.trim()||'Votre nom apparaîtra ici';}
-  name.addEventListener('input',updatePreview);
-  form.addEventListener('submit',function(e){
-   if(!name.value.trim()||!box.querySelector('.lam-sig-consent').checked){
-    e.preventDefault();
-    if(!name.value.trim())name.focus();else box.querySelector('.lam-sig-consent').focus();
-    alert('Veuillez saisir votre nom et prénom, puis confirmer votre accord avant l’envoi.');
-    return;
-   }
-   dateH.value=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
-  },true);
-  updatePreview();
- });
+ function installLamSignature(root){
+  var forms=[];
+  if(root && root.matches && root.matches('form')) forms.push(root);
+  if(root && root.querySelectorAll) forms=forms.concat(Array.from(root.querySelectorAll('form')));
+  forms.forEach(function(form){
+   if(form.dataset.lamSignatureReady==='1'||form.querySelector('#reviewNameTMJE'))return;
+   form.dataset.lamSignatureReady='1';
+   var box=document.createElement('section');
+   box.className='lam-signature';
+   box.setAttribute('aria-label','Signature électronique du client');
+   box.innerHTML='<h3>SIGNATURE ÉLECTRONIQUE DU CLIENT</h3>'+
+    '<p>Pour signer, saisissez votre nom et prénom. Votre nom apparaîtra automatiquement comme signature électronique. Aucune signature manuscrite n’est nécessaire.</p>'+
+    '<label for="lam-client-signature-'+(forms.indexOf(form)+1)+'">Nom et prénom du client *</label>'+
+    '<input type="text" class="lam-sig-name" id="lam-client-signature-'+(forms.indexOf(form)+1)+'" name="Nom complet — signature électronique du client" autocomplete="name" required maxlength="120" placeholder="Saisissez votre nom et prénom">'+
+    '<div class="lam-signature-preview" aria-live="polite">Votre nom apparaîtra ici comme signature</div>'+
+    '<label class="lam-signature-consent"><input type="checkbox" class="lam-sig-consent" name="Confirmation de signature électronique" value="Je confirme ma signature électronique" required><span>Je confirme que le nom saisi est le mien, que j’ai lu les informations et conditions de ce formulaire et que je donne mon accord pour transmettre cette demande à LAM.</span></label>'+
+    '<p class="lam-signature-note">En saisissant votre nom et en cochant la confirmation, vous validez électroniquement ce formulaire. La date et l’heure seront enregistrées lors de l’envoi.</p>';
+   var submit=form.querySelector('button[type="submit"],input[type="submit"],button:not([type]),.submit-btn');
+   if(submit && submit.parentNode) submit.parentNode.insertBefore(box,submit);
+   else form.appendChild(box);
+   var name=box.querySelector('.lam-sig-name');
+   var preview=box.querySelector('.lam-signature-preview');
+   var dateH=document.createElement('input');
+   dateH.type='hidden';dateH.name='Date et heure de validation électronique';form.appendChild(dateH);
+   function updatePreview(){preview.textContent=name.value.trim()||'Votre nom apparaîtra ici comme signature';}
+   name.addEventListener('input',updatePreview);
+   form.addEventListener('submit',function(e){
+    if(!name.value.trim()||!box.querySelector('.lam-sig-consent').checked){
+     e.preventDefault();
+     if(!name.value.trim())name.focus();else box.querySelector('.lam-sig-consent').focus();
+     alert('Veuillez saisir votre nom et prénom, puis confirmer votre signature électronique avant l’envoi.');
+     return;
+    }
+    dateH.value=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
+   },true);
+   updatePreview();
+  });
+ }
+ function start(){
+  installLamSignature(document);
+  if(window.MutationObserver){
+   var observer=new MutationObserver(function(mutations){
+    mutations.forEach(function(m){
+     m.addedNodes.forEach(function(node){if(node.nodeType===1)installLamSignature(node);});
+    });
+   });
+   observer.observe(document.body||document.documentElement,{childList:true,subtree:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
 })();
 </script>
 
