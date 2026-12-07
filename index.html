@@ -3522,124 +3522,52 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <style id="lam-electronic-signature-style">
-.lam-signature{margin:28px 0 18px;padding:4px 0;border-top:1px solid #d8c7a2;color:#263b68}
-.lam-signature h3{font-size:1.05rem;letter-spacing:.08em;color:#263b68;margin:18px 0 8px}
+.lam-signature{margin:28px 0 18px;padding:18px 0;border-top:1px solid #d8c7a2;color:#263b68}
+.lam-signature h3{font-size:1.05rem;letter-spacing:.08em;color:#263b68;margin:0 0 8px}
 .lam-signature p{font-size:.92rem;line-height:1.55}
-.lam-signature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-.lam-signature label{display:block;font-weight:600;margin:8px 0 5px}
-.lam-signature input,.lam-signature select{max-width:100%;width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbbd9e;border-radius:5px;background:#fff;color:#24385f}
-.lam-signature .lam-signature-preview{min-height:56px;padding:10px 12px;margin:8px 0 12px;border-bottom:1px solid #b9a77f;font-size:30px;color:#263b68;overflow-wrap:anywhere}
-.lam-signature canvas{display:block;width:100%;height:150px;touch-action:none;background:#fff;border:1px solid #cbbd9e;border-radius:4px;cursor:crosshair}
-.lam-signature .lam-signature-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.lam-signature button{border:1px solid #263b68;background:#fff;color:#263b68;border-radius:4px;padding:9px 15px;cursor:pointer}
+.lam-signature label{display:block;font-weight:600;margin:12px 0 5px}
+.lam-signature input[type=text]{max-width:100%;width:100%;min-height:46px;padding:10px 12px;border:1px solid #cbbd9e;border-radius:5px;background:#fff;color:#24385f}
+.lam-signature .lam-signature-preview{min-height:56px;padding:12px;margin:10px 0;border:1px solid #d8c7a2;border-radius:5px;background:#fffdf8;font:italic 500 25px/1.3 "Segoe Script","Brush Script MT",cursive;color:#263b68;overflow-wrap:anywhere}
 .lam-signature .lam-signature-consent{display:flex;align-items:flex-start;gap:9px;margin-top:14px;font-weight:400}
 .lam-signature .lam-signature-consent input{width:auto;min-height:0;margin-top:4px}
 .lam-signature .lam-signature-note{font-size:.82rem;color:#5b6475}
-@media(max-width:600px){.lam-signature-grid{grid-template-columns:1fr}.lam-signature canvas{height:135px}}
+@media(max-width:600px){.lam-signature{padding:15px 0}.lam-signature .lam-signature-preview{font-size:22px}}
 </style>
-<script id="lam-complete-project-fields">
-/* Complète les formulaires de projet : budget et art de la table/fleurs.
-   Le formulaire d'avis client est volontairement exclu, car ces choix ne le concernent pas. */
-(function(){
- var forms=Array.from(document.querySelectorAll('form')).filter(function(form){
-   return !form.querySelector('#reviewNameTMJE');
- });
- forms.forEach(function(form){
-   var hasBudget=Array.from(form.querySelectorAll('input,select,textarea')).some(function(el){
-     return /budget/i.test((el.name||'')+' '+(el.id||'')+' '+(el.getAttribute('aria-label')||''));
-   });
-   var hasTableArt=/art de la table|fleurs naturelles|couleurs des bougies|couleur des couverts/i.test(form.textContent);
-   if(!hasBudget){
-     var budget=document.createElement('section');
-     budget.className='form-section lam-universal-budget';
-     budget.innerHTML='<h3>Budget prévisionnel</h3><p class="small">Indiquez le budget que vous souhaitez consacrer à votre projet. Cela nous aidera à vous proposer une offre adaptée.</p><div class="fieldgrid"><div class="field"><label>Budget estimé (HTG) *</label><input type="number" name="Budget estimé (HTG)" min="0" step="500" inputmode="numeric" placeholder="Ex. : 25000" required></div><div class="field"><label>Souplesse du budget</label><select name="Souplesse du budget"><option value="">Choisir</option><option>Budget fixe</option><option>Flexible selon les prestations</option><option>J’aimerais recevoir des conseils</option></select></div></div>';
-     var submit=form.querySelector('button[type="submit"],input[type="submit"]');
-     if(submit)form.insertBefore(budget,submit);else form.appendChild(budget);
-   }
-   if(!hasTableArt){
-     var table=document.createElement('section');
-     table.className='form-section lam-universal-table-art';
-     table.innerHTML='<h3>Art de la table &amp; fleurs</h3><p class="small">Ces options sont facultatives. Vous pouvez les compléter si elles correspondent à votre projet ou si vous souhaitez ajouter une prestation de décoration de table.</p>'+
-      '<div class="fieldgrid">'+
-      '<div class="field"><label>Fleurs</label><select name="Art de la table — fleurs"><option value="">Choisir</option><option>Fleurs naturelles</option><option>Fleurs artificielles</option><option>Mélange de fleurs naturelles et artificielles</option><option>Sans fleurs</option><option>Conseil de LAM</option></select></div>'+
-      '<div class="field"><label>Couleurs des fleurs</label><input name="Couleurs des fleurs" type="text" placeholder="Ex. : blanc, champagne, rouge…"></div>'+
-      '<div class="field"><label>Couleurs des bougies</label><input name="Couleurs des bougies" type="text" placeholder="Une ou plusieurs couleurs"></div>'+
-      '<div class="field"><label>Couleur des couverts (cuillères, fourchettes, couteaux)</label><input name="Couleur des couverts" type="text" placeholder="Ex. : doré, argenté, inox…"></div>'+
-      '<div class="field"><label>Couleur des assiettes de présentation</label><input name="Couleur des assiettes de présentation" type="text" placeholder="Facultatif"></div>'+
-      '<div class="field"><label>Couleur des serviettes de table</label><input name="Couleur des serviettes de table" type="text" placeholder="Facultatif"></div>'+
-      '<div class="field"><label>Chaises, nappes et chemins de table</label><input name="Chaises, nappes et chemins de table" type="text" placeholder="Style, matière ou couleur souhaitée"></div>'+
-      '<div class="field full"><label>Autres souhaits pour la décoration de table</label><textarea name="Autres souhaits — art de la table et fleurs" rows="3" placeholder="Précisez vos préférences ou laissez vide si non concerné."></textarea></div>'+
-      '</div>';
-     var submit2=form.querySelector('button[type="submit"],input[type="submit"]');
-     if(submit2)form.insertBefore(table,submit2);else form.appendChild(table);
-   }
- });
-})();
-</script>
 
 <script id="lam-electronic-signature-script">
+/* Signature par saisie du nom : aucune signature manuscrite n'est demandée. */
 (function(){
- if(window.__lamSignatureInstalled)return;window.__lamSignatureInstalled=true;
- var forms=Array.from(document.querySelectorAll('form'));
- var fonts=[
-  {v:'"Segoe Script","Brush Script MT",cursive',t:'Manuscrite élégante'},
-  {v:'"URW Chancery L","Apple Chancery",cursive',t:'Cursive raffinée'},
-  {v:'"Comic Sans MS",cursive',t:'Naturelle'},
-  {v:'cursive',t:'Classique manuscrite'}
- ];
- forms.forEach(function(form,index){
-  if(form.dataset.lamSignatureReady==='1')return;
+ if(window.__lamTypedSignatureInstalled)return;
+ window.__lamTypedSignatureInstalled=true;
+ Array.from(document.querySelectorAll('form')).forEach(function(form){
+  if(form.dataset.lamSignatureReady==='1'||form.querySelector('#reviewNameTMJE'))return;
   form.dataset.lamSignatureReady='1';
-  var box=document.createElement('section');box.className='lam-signature';
-  box.innerHTML='<h3>SIGNATURE ÉLECTRONIQUE</h3><p>Veuillez saisir votre nom complet, puis apposer votre signature à la main avec votre doigt ou votre souris.</p>'+
-   '<div class="lam-signature-grid"><div><label>Nom complet du signataire *</label><input type="text" class="lam-sig-name" autocomplete="name" required placeholder="Votre nom complet"></div><div><label>Style du nom *</label><select class="lam-sig-font" required>'+fonts.map(function(f){return '<option value="'+f.v+'">'+f.t+'</option>'}).join('')+'</select></div></div>'+
+  var box=document.createElement('section');
+  box.className='lam-signature';
+  box.innerHTML='<h3>SIGNATURE ÉLECTRONIQUE DU CLIENT</h3>'+
+   '<p>Saisissez votre nom et prénom. Votre nom apparaîtra automatiquement ci-dessous comme signature de validation. Aucune signature à la main n’est nécessaire.</p>'+
+   '<label>Nom et prénom du client *</label>'+
+   '<input type="text" class="lam-sig-name" name="Nom complet — signature électronique du client" autocomplete="name" required maxlength="120" placeholder="Saisissez votre nom et prénom">'+
    '<div class="lam-signature-preview" aria-live="polite">Votre nom apparaîtra ici</div>'+
-   '<label>Couleur de l’encre *</label><select class="lam-sig-color"><option value="#263b68">Bleu royal</option><option value="#17233f">Bleu nuit</option><option value="#171717">Noir</option></select>'+
-   '<label>Votre signature manuscrite *</label><canvas aria-label="Zone pour dessiner votre signature"></canvas>'+
-   '<div class="lam-signature-actions"><button type="button" class="lam-sig-clear">Effacer / recommencer</button></div>'+
-   '<label class="lam-signature-consent"><input type="checkbox" class="lam-sig-consent" required><span>Je confirme avoir lu et accepté les conditions du formulaire et je reconnais cette signature manuscrite comme la mienne.</span></label>'+
-   '<p class="lam-signature-note">La signature dessinée est jointe aux données du formulaire. Ne signez qu’après avoir lu les conditions applicables.</p>';
-  form.appendChild(box);
-  /* Keep the real send action after the signature so it is visible at the bottom of every form. */
-  var sendButton=form.querySelector('button[type="submit"],input[type="submit"]');
-  if(!sendButton){sendButton=document.createElement('button');sendButton.type='submit';sendButton.className='btn primary';}
-  if(sendButton.tagName==='INPUT'){
-    var replacement=document.createElement('button');replacement.type='submit';replacement.className='btn primary';replacement.textContent=sendButton.value||'ENVOYER MA DEMANDE';sendButton.parentNode.replaceChild(replacement,sendButton);sendButton=replacement;
-  }
-  if(form.id==='lamInspirationForm'||form.id==='birthdayInquiryForm')sendButton.textContent='ENVOYER MA DEMANDE';
-  sendButton.style.display='block';sendButton.style.width='100%';sendButton.style.margin='22px 0 8px';
-  sendButton.textContent='ENVOYER PAR E-MAIL';
-  form.appendChild(sendButton);
-  function hidden(name){var el=form.querySelector('input[name="'+name+'"]');if(!el){el=document.createElement('input');el.type='hidden';el.name=name;form.appendChild(el)}return el}
-  var nameH=hidden('Nom du signataire (signature électronique)');
-  var fontH=hidden('Style du nom du signataire');
-  var colorH=hidden('Couleur de l’encre');
-  var imageH=hidden('Image de la signature manuscrite (PNG base64)');
-  var signedAtH=hidden('Date et heure de signature');
-  var name=box.querySelector('.lam-sig-name'),font=box.querySelector('.lam-sig-font'),color=box.querySelector('.lam-sig-color'),preview=box.querySelector('.lam-signature-preview'),canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d'),drawn=false,drawing=false;
-  function previewName(){preview.textContent=name.value||'Votre nom apparaîtra ici';preview.style.fontFamily=font.value;preview.style.color=color.value}
-  name.addEventListener('input',previewName);font.addEventListener('change',previewName);color.addEventListener('change',function(){previewName();ctx.strokeStyle=color.value});
-  function resize(){var rect=canvas.getBoundingClientRect(),ratio=Math.max(window.devicePixelRatio||1,1),old=drawn?canvas.toDataURL():null;canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color.value;if(old){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,rect.width,rect.height)};im.src=old}}
-  resize();if(window.ResizeObserver){new ResizeObserver(resize).observe(canvas)}
-  function point(e){var r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-  canvas.addEventListener('pointerdown',function(e){e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;var p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();drawn=true});
-  canvas.addEventListener('pointermove',function(e){if(!drawing)return;var p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){canvas.addEventListener(ev,function(){drawing=false})});
-  box.querySelector('.lam-sig-clear').addEventListener('click',function(){ctx.clearRect(0,0,canvas.width,canvas.height);drawn=false;imageH.value=''});
-  function prepareSignature(){
-   if(!name.value.trim()||!drawn||!box.querySelector('.lam-sig-consent').checked){
-    if(!name.value.trim())name.focus();else if(!drawn)canvas.scrollIntoView({behavior:'smooth',block:'center'});else box.querySelector('.lam-sig-consent').focus();
-    alert('Veuillez saisir votre nom, dessiner votre signature et accepter les conditions avant l’envoi.');return false;
-   }
-   nameH.value=name.value.trim();fontH.value=font.options[font.selectedIndex].text;colorH.value=color.options[color.selectedIndex].text;
-   imageH.value=canvas.toDataURL('image/png');signedAtH.value=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
-   return true;
-  }
+   '<label class="lam-signature-consent"><input type="checkbox" class="lam-sig-consent" required><span>Je confirme que le nom saisi est le mien, que j’ai lu les informations et conditions de ce formulaire et que je donne mon accord pour transmettre cette demande à LAM.</span></label>'+
+   '<p class="lam-signature-note">La saisie du nom et la validation de cette case constituent une confirmation électronique de votre demande. La date et l’heure seront ajoutées automatiquement lors de l’envoi.</p>';
+  var submit=form.querySelector('button[type="submit"],input[type="submit"]');
+  if(submit)form.insertBefore(box,submit);else form.appendChild(box);
+  var name=box.querySelector('.lam-sig-name');
+  var preview=box.querySelector('.lam-signature-preview');
+  var dateH=document.createElement('input');dateH.type='hidden';dateH.name='Date et heure de validation électronique';form.appendChild(dateH);
+  function updatePreview(){preview.textContent=name.value.trim()||'Votre nom apparaîtra ici';}
+  name.addEventListener('input',updatePreview);
   form.addEventListener('submit',function(e){
-   if(!name.value.trim()||!drawn||!box.querySelector('.lam-sig-consent').checked){e.preventDefault();if(!name.value.trim())name.focus();else if(!drawn)canvas.scrollIntoView({behavior:'smooth',block:'center'});else box.querySelector('.lam-sig-consent').focus();alert('Veuillez saisir votre nom, dessiner votre signature et accepter les conditions avant l’envoi.');return}
-   if(!prepareSignature()){e.preventDefault();return}
+   if(!name.value.trim()||!box.querySelector('.lam-sig-consent').checked){
+    e.preventDefault();
+    if(!name.value.trim())name.focus();else box.querySelector('.lam-sig-consent').focus();
+    alert('Veuillez saisir votre nom et prénom, puis confirmer votre accord avant l’envoi.');
+    return;
+   }
+   dateH.value=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
   },true);
-  previewName();
+  updatePreview();
  });
 })();
 </script>
