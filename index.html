@@ -1054,6 +1054,25 @@ input,select,textarea{font-family:'Montserrat',Arial,sans-serif!important}
 #cuisineForm button[type=submit]:hover{background:#9f1025!important}
 @media(max-width:680px){#cuisineForm form.form{padding:16px!important}#cuisineForm .form-section{padding:18px 0!important}#cuisineForm .fieldgrid{grid-template-columns:1fr!important}}
 </style>
+
+<style id="lam-kids-official-branding">
+/* Identité officielle LAM KIDS EVENTS */
+.lam-kids-brand-logo{display:block;width:min(100%,170px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 0 18px;background:#fff}
+.lam-kids-universe-card{display:flex;flex-direction:column;align-items:flex-start}
+.lam-kids-universe-card .lam-kids-brand-logo{width:min(100%,190px);margin:0 auto 18px}
+.lam-kids-universe-card .btn{margin-top:10px}
+.lam-kids-form-intro{display:grid;grid-template-columns:116px 1fr;column-gap:22px;align-items:center}
+.lam-kids-form-intro .lam-kids-form-logo{grid-row:1/5;display:block;width:116px;height:116px;object-fit:contain;background:#fff}
+.lam-kids-form-intro .num,.lam-kids-form-intro h3,.lam-kids-form-intro .lead,.lam-kids-form-intro .small{min-width:0}
+@media(max-width:600px){
+ .lam-kids-brand-logo{width:min(100%,145px)}
+ .lam-kids-universe-card .lam-kids-brand-logo{width:min(100%,160px)}
+ .lam-kids-form-intro{grid-template-columns:84px 1fr;column-gap:13px;padding:16px!important}
+ .lam-kids-form-intro .lam-kids-form-logo{width:84px;height:84px}
+ .lam-kids-form-intro h3{font-size:.88rem}
+}
+</style>
+
 </head>
 <body>
 
@@ -1660,7 +1679,8 @@ input,select,textarea{font-family:'Montserrat',Arial,sans-serif!important}
  </form>
 </div>
 <div class="form-panel" id="kidsForm" hidden style="margin-top:24px">
-<div class="card" style="margin-bottom:18px">
+<div class="card lam-kids-form-intro" style="margin-bottom:18px">
+ <img class="lam-kids-form-logo" src="./assets/lam-kids-events-logo.svg?v=20261207" alt="Logo officiel LAM KIDS EVENTS" loading="eager" decoding="async">
  <div class="num">FORMULAIRE 04 · LAM KIDS EVENTS</div>
  <h3>PLANIFIEZ UN ÉVÉNEMENT LAM KIDS</h3>
  <p class="lead">Un univers joyeux et créatif pour les enfants et adolescents de 1 à 16 ans. Décrivez-nous la célébration que vous imaginez.</p>
@@ -3136,7 +3156,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="lam-group-grid">
    <article class="lam-division lam-division-events"><span class="lam-division-number">01</span><h3>LAM ÉVÉNEMENTIEL &amp; EVENT</h3><p class="lam-division-tag">EVENT PLANNING · DESIGN · CATERING</p><p>Organisation d’événements privés et professionnels, décoration, coordination, service traiteur, pâtisserie et lancements de marques sur mesure.</p><a href="#services" class="lam-division-link">Découvrir nos services <span aria-hidden="true">↗</span></a></article>
    <article class="lam-division lam-division-couture"><span class="lam-division-number">02</span><h3>LAM COUTURE</h3><p class="lam-division-tag">FASHION · DESIGN · CREATIVITY</p><p>Un univers consacré à la création vestimentaire, aux pièces sur mesure, au stylisme et à l’expression de la personnalité à travers la mode.</p><a href="#lam-couture" class="lam-division-link">Découvrir LAM Couture <span aria-hidden="true">↗</span></a></article>
-   <article class="lam-division lam-division-kids"><span class="lam-division-number">03</span><h3>LAM KIDS EVENTS</h3><p class="lam-division-tag">CHILDREN’S EVENTS · FUN · CREATIVITY</p><p>Des célébrations joyeuses et personnalisées pour les enfants de 1 à 16 ans : anniversaires, fêtes à thème, décoration et animations.</p><a href="#lam-kids" class="lam-division-link">Découvrir LAM Kids <span aria-hidden="true">↗</span></a></article>
+   <article class="lam-division lam-division-kids"><img class="lam-kids-brand-logo" src="./assets/lam-kids-events-logo.svg?v=20261207" alt="Logo officiel LAM KIDS EVENTS" loading="lazy"><span class="lam-division-number">03</span><h3>LAM KIDS EVENTS</h3><p class="lam-division-tag">CHILDREN’S EVENTS · FUN · CREATIVITY</p><p>Des célébrations joyeuses et personnalisées pour les enfants de 1 à 16 ans : anniversaires, fêtes à thème, décoration et animations.</p><a href="#lam-kids" class="lam-division-link">Découvrir LAM Kids <span aria-hidden="true">↗</span></a></article>
    <article class="lam-division lam-division-menu"><span class="lam-division-number">04</span><h3>LAM THE MENU</h3><p class="lam-division-tag">THE HANGOUT MENU BY LAM</p><p><strong>GOOD FOOD. SMALL BUDGET. BIG VIBES.</strong> Un concept de restauration de groupe abordable pour les jeunes qui veulent organiser un chill à la maison, une soirée cinéma, une game night ou un petit rassemblement entre amis. Chacun contribue selon son budget, choisit ses plats et LAM prépare la commande adaptée au groupe.</p><p class="lam-menu-motto">You bring the crew. We bring the food.</p><figure class="lam-cuisine-visual" style="margin:18px 0 12px"><img src="assets/lam-cuisine.webp" alt="LAM Cuisine et Catering — cuisine, pâtisserie et service traiteur" loading="lazy" style="display:block;width:100%;height:auto;max-height:390px;object-fit:contain;border-radius:14px"><figcaption style="margin-top:8px;font-size:.78rem;letter-spacing:.08em;font-weight:700;text-align:center">CUISINE · PÂTISSERIE · SERVICE TRAITEUR</figcaption></figure></article>
     <article class="lam-division lam-division-photography"><span class="lam-division-number">05</span><h3>LAM PHOTOGRAPHY</h3><p class="lam-division-tag">PHOTOGRAPHY · PHOTO EDITING</p><p>Un département dédié à la photographie et à la retouche photo pour capturer, sublimer et préserver vos moments importants.</p><a href="#lam-photography" class="lam-division-link">Découvrir LAM Photography <span aria-hidden="true">↗</span></a></article>
   </div>
@@ -3148,7 +3168,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="wrap">
 <div class="eyebrow">Nos univers &amp; départements</div><h2>DES UNIVERS PENSÉS POUR CHAQUE GÉNÉRATION.</h2>
 <div class="grid grid2">
-<article class="card" id="lam-kids"><div class="num">LAM 01</div><h3>LAM KIDS EVENTS</h3><p>Un univers festif dédié aux événements des enfants de 1 à 16 ans : anniversaires, célébrations, animations, décoration et expériences sur mesure.</p></article>
+<article class="card lam-kids-universe-card" id="lam-kids"><img class="lam-kids-brand-logo" src="./assets/lam-kids-events-logo.svg?v=20261207" alt="Logo officiel LAM KIDS EVENTS" loading="lazy"><div class="num">LAM 01</div><h3>LAM KIDS EVENTS</h3><p>Un univers festif dédié aux événements des enfants de 1 à 16 ans : anniversaires, célébrations, animations, décoration et expériences sur mesure.</p><button class="btn primary" type="button" data-show-form="kidsForm" aria-controls="kidsForm" aria-pressed="false">Demander un devis LAM KIDS</button></article>
 <article class="card" id="lam-couture"><div class="num">LAM 02</div><h3>LAM COUTURE</h3><p>Un univers créatif autour du style, des détails vestimentaires et de la présentation soignée pour accompagner vos moments d’exception.</p></article>
 <article class="card" id="lam-photography"><div class="num">LAM 03</div><h3>LAM PHOTOGRAPHY</h3><p>Un département spécialisé en photographie et retouche photo : graduation, première communion, mariage, anniversaires et célébrations privées.</p><p><button class="btn primary" type="button" data-show-form="photographyForm" aria-controls="photographyForm">Réserver une séance photo</button></p></article>
 </div>
