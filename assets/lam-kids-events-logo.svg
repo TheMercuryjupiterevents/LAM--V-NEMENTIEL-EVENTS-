@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">LAM KIDS EVENTS</title><desc id="d">Logo circulaire bleu royal, deux enfants stylisés, LAM KIDS en rouge, jaune et bleu, EVENTS en orange.</desc>
+<rect width="600" height="600" fill="#fff"/>
+<circle cx="300" cy="300" r="278" fill="none" stroke="#173bc5" stroke-width="12"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g fill="#173bc5" stroke="#173bc5"><circle cx="242" cy="184" r="22" stroke="none"/><path d="M198 212 Q242 250 285 214 M242 207 L242 258 M242 258 Q228 289 213 300 M242 258 L246 293" fill="none" stroke-width="13"/></g>
+<g fill="#ed1464" stroke="#ed1464"><circle cx="345" cy="184" r="22" stroke="none"/><path d="M303 213 Q345 249 389 213 M345 207 L345 252 L325 291 L365 291 L345 252 M330 291 L326 301 M360 291 L369 301" fill="none" stroke-width="13"/><path d="M326 166 Q300 157 312 142 Q323 130 337 149 Q349 128 365 146 Q379 162 393 155" fill="none" stroke-width="9"/></g>
+</g>
+<g font-family="Georgia,serif" font-weight="700" text-anchor="middle"><text x="300" y="354" font-size="62"><tspan fill="#e51a22">L</tspan><tspan fill="#f5bd00">A</tspan><tspan fill="#e51a22">M</tspan><tspan dx="8" fill="#173bc5" font-family="Arial,sans-serif">KIDS</tspan></text></g>
+<path d="M438 323 L454 350 L422 350 Z" fill="#8b19bd"/>
+<text x="300" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="800" letter-spacing="2" fill="#f27b00">EVENTS</text>
+</svg>
