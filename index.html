@@ -3857,7 +3857,7 @@ a{transition:color .2s ease}
       var status=form.querySelector('.lam-form-confirmation');
       if(!status){status=document.createElement('div');status.className='lam-form-confirmation';status.setAttribute('role','status');status.style.cssText='margin:18px 0;padding:18px;border:1px solid #c5a46d;background:#faf7f0;color:#24211d;line-height:1.7;';form.insertBefore(status,form.firstChild);}
       status.textContent='Téléversement des fichiers et envoi… / Uploading files and sending…';if(submit){submit.disabled=true;if(submit.tagName==='INPUT')submit.value='Envoi…';else submit.textContent='Envoi…';}
-      try{var payload=new FormData(form);var inputs=Array.from(form.querySelectorAll('input[type="file"]'));
+      try{var payload=new FormData(form);[' _template','_captcha','_honey'].forEach(function(name){payload.delete(name.trim());});var inputs=Array.from(form.querySelectorAll('input[type="file"]'));
         for(var input of inputs){var files=Array.from(input.files||[]);if(!files.length)continue;var urls=[];
           for(var file of files){if(file.size>10*1024*1024)throw new Error('Fichier supérieur à 10 Mo : '+file.name);
             var fd=new FormData();fd.append('file',file);fd.append('upload_preset',UPLOAD_PRESET);
