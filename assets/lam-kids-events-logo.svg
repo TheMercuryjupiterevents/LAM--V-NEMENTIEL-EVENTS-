@@ -1,12 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
-<title id="t">LAM KIDS EVENTS</title><desc id="d">Logo circulaire bleu royal, deux enfants stylisés, LAM KIDS en rouge, jaune et bleu, EVENTS en orange.</desc>
-<rect width="600" height="600" fill="#fff"/>
-<circle cx="300" cy="300" r="278" fill="none" stroke="#173bc5" stroke-width="12"/>
-<g stroke-linecap="round" stroke-linejoin="round">
-<g fill="#173bc5" stroke="#173bc5"><circle cx="242" cy="184" r="22" stroke="none"/><path d="M198 212 Q242 250 285 214 M242 207 L242 258 M242 258 Q228 289 213 300 M242 258 L246 293" fill="none" stroke-width="13"/></g>
-<g fill="#ed1464" stroke="#ed1464"><circle cx="345" cy="184" r="22" stroke="none"/><path d="M303 213 Q345 249 389 213 M345 207 L345 252 L325 291 L365 291 L345 252 M330 291 L326 301 M360 291 L369 301" fill="none" stroke-width="13"/><path d="M326 166 Q300 157 312 142 Q323 130 337 149 Q349 128 365 146 Q379 162 393 155" fill="none" stroke-width="9"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+<title id="title">LAM KIDS EVENTS</title>
+<desc id="desc">Logo circulaire sur fond blanc, contour bleu royal, deux enfants stylisés bleu et rose, LAM en rouge et jaune, KIDS bleu royal et EVENTS orange.</desc>
+<rect width="1254" height="1254" fill="#fff"/>
+<circle cx="627" cy="627" r="580" fill="none" stroke="#1738c5" stroke-width="24"/>
+<!-- Enfant bleu : tête, bras levés et silhouette -->
+<g fill="#1738c5" stroke="#1738c5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="476" cy="354" r="69" stroke="none"/>
+<path d="M405 421 C365 450 337 461 337 479 C337 504 378 530 434 544 L451 548 C456 589 451 633 434 676 L396 762 C384 788 397 809 419 813 C438 816 455 804 470 780 L510 713 C523 689 528 665 528 642 L547 644 L548 721 C549 748 564 764 586 764 C608 764 620 747 620 722 L620 565 C620 535 613 512 600 492 C634 470 660 442 666 427 C673 410 660 395 644 396 C633 396 626 408 613 420 C583 449 552 461 514 461 C477 461 445 449 405 421 Z"/>
 </g>
-<g font-family="Georgia,serif" font-weight="700" text-anchor="middle"><text x="300" y="354" font-size="62"><tspan fill="#e51a22">L</tspan><tspan fill="#f5bd00">A</tspan><tspan fill="#e51a22">M</tspan><tspan dx="8" fill="#173bc5" font-family="Arial,sans-serif">KIDS</tspan></text></g>
-<path d="M438 323 L454 350 L422 350 Z" fill="#8b19bd"/>
-<text x="300" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="800" letter-spacing="2" fill="#f27b00">EVENTS</text>
+<!-- Enfant rose : couettes, tête, bras, robe et jambes -->
+<g fill="#ed1263" stroke="#ed1263" stroke-linecap="round" stroke-linejoin="round">
+<path d="M646 316 C617 305 622 285 645 286 C665 287 675 304 691 306 C698 267 729 260 748 277 C760 287 760 301 759 311 C784 270 827 275 837 306 C845 329 829 347 813 356 C831 367 853 367 871 355 C861 381 839 393 811 386 C795 382 781 369 767 358 L694 357 C676 371 656 380 637 367 C620 355 625 337 646 316 Z" stroke="none"/>
+<circle cx="772" cy="355" r="70" stroke="none"/>
+<path d="M690 422 C667 410 645 393 627 375 C613 361 596 367 589 384 C581 404 602 438 636 461 C654 474 672 485 691 492 C682 518 671 557 663 594 L650 672 C646 693 659 708 682 708 L685 751 C686 779 702 796 724 796 C747 796 760 779 760 752 L763 711 L791 711 C805 739 827 772 846 798 C862 820 883 822 899 808 C916 793 910 773 896 754 L850 691 C834 670 821 650 810 629 L828 629 C848 629 858 613 851 594 L830 531 C823 509 814 492 802 477 C842 474 880 460 908 438 C928 422 921 400 906 390 C891 380 879 391 864 400 C824 424 782 433 744 433 C725 433 706 429 690 422 Z"/>
+</g>
+<!-- LAM : sérif rouge/jaune/rouge, sur une seule ligne -->
+<g font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="208">
+<text x="169" y="840" fill="#ed171f">L</text>
+<text x="300" y="840" fill="#f2b900">A</text>
+<text x="412" y="840" fill="#ed171f">M</text>
+</g>
+<!-- KIDS : bleu, caractères sans serif épais -->
+<text x="642" y="840" fill="#1738c5" font-family="Arial,Helvetica,sans-serif" font-size="176" font-weight="800" letter-spacing="-7">KIDS</text>
+<!-- petit triangle violet après KIDS -->
+<path d="M1060 753 L1088 803 L1032 803 Z" fill="#8716bd"/>
+<!-- EVENTS orange, centré -->
+<text x="627" y="978" text-anchor="middle" fill="#f47700" font-family="Arial,Helvetica,sans-serif" font-size="132" font-weight="800" letter-spacing="2">EVENTS</text>
 </svg>
