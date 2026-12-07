@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://formspree.io https://api.cloudinary.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <script>
 /* Afficher l’animation de bienvenue avant l’accueil principal */
 (function(){
@@ -3847,49 +3847,29 @@ a{transition:color .2s ease}
 <!-- LAM-FORM07-PUBLICATION-2026-12-04 -->
 
 <script id="lam-bilingual-form-confirmation">
-/* Confirmation visible sur le site après réception réussie par Formspree.
-   Cette confirmation n'envoie pas de courriel automatique au client. */
 (function(){
-  var forms=Array.from(document.querySelectorAll('form[action*="formspree.io"]'));
-  forms.forEach(function(form){
-    if(form.dataset.lamConfirmationReady==='1') return;
-    form.dataset.lamConfirmationReady='1';
+  var CLOUD_NAME='degunucb', UPLOAD_PRESET='lam_menu_upload';
+  document.querySelectorAll('form[action*="formspree.io"]').forEach(function(form){
+    if(form.dataset.lamConfirmationReady==='1')return;form.dataset.lamConfirmationReady='1';
     form.addEventListener('submit',async function(event){
-      event.preventDefault();
-      var submit=form.querySelector('button[type="submit"],input[type="submit"]');
-      var oldLabel=submit ? (submit.tagName==='INPUT' ? submit.value : submit.textContent) : '';
+      event.preventDefault();var submit=form.querySelector('button[type="submit"],input[type="submit"]');
+      var old=submit?(submit.tagName==='INPUT'?submit.value:submit.textContent):'';
       var status=form.querySelector('.lam-form-confirmation');
-      if(!status){
-        status=document.createElement('div');
-        status.className='lam-form-confirmation';
-        status.setAttribute('role','status');
-        status.setAttribute('aria-live','polite');
-        status.style.cssText='margin:18px 0;padding:18px;border:1px solid #c5a46d;background:#faf7f0;color:#24211d;line-height:1.7;';
-        form.insertBefore(status,form.firstChild);
-      }
-      status.style.display='block';
-      status.textContent='Envoi de votre demande… / Sending your request…';
-      if(submit){submit.disabled=true;if(submit.tagName==='INPUT')submit.value='Envoi… / Sending…';else submit.textContent='Envoi… / Sending…';}
-      try{
-        var response=await fetch(form.action,{
-          method:'POST',
-          body:new FormData(form),
-          headers:{'Accept':'application/json'}
-        });
-        if(response.ok){
-          status.innerHTML='<strong>Demande bien reçue !</strong><br>Merci d’avoir choisi LAM ÉVÉNEMENTIEL &amp; EVENTS. Notre équipe examinera votre demande et vous contactera dans les meilleurs délais.<br><br><strong>We have received your request!</strong><br>Thank you for choosing LAM ÉVÉNEMENTIEL &amp; EVENTS. Our team will review your request and contact you as soon as possible.<br><br><em>PUISSANCE. PRESTIGE. PERFECTION.</em>';
-          form.reset();
-          status.scrollIntoView({behavior:'smooth',block:'center'});
-        }else{
-          var data={};try{data=await response.json();}catch(e){}
-          status.textContent='Votre demande n’a pas pu être envoyée. Veuillez réessayer ou nous contacter directement. / Your request could not be sent. Please try again or contact us directly.';
-          if(data.errors&&data.errors.length){status.textContent+=' '+data.errors.map(function(x){return x.message;}).join(' ');}
+      if(!status){status=document.createElement('div');status.className='lam-form-confirmation';status.setAttribute('role','status');status.style.cssText='margin:18px 0;padding:18px;border:1px solid #c5a46d;background:#faf7f0;color:#24211d;line-height:1.7;';form.insertBefore(status,form.firstChild);}
+      status.textContent='Téléversement des fichiers et envoi… / Uploading files and sending…';if(submit){submit.disabled=true;if(submit.tagName==='INPUT')submit.value='Envoi…';else submit.textContent='Envoi…';}
+      try{var payload=new FormData(form);var inputs=Array.from(form.querySelectorAll('input[type="file"]'));
+        for(var input of inputs){var files=Array.from(input.files||[]);if(!files.length)continue;var urls=[];
+          for(var file of files){if(file.size>10*1024*1024)throw new Error('Fichier supérieur à 10 Mo : '+file.name);
+            var fd=new FormData();fd.append('file',file);fd.append('upload_preset',UPLOAD_PRESET);
+            var ur=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD_NAME+'/auto/upload',{method:'POST',body:fd});var result={};try{result=await ur.json();}catch(e){}
+            if(!ur.ok||!result.secure_url)throw new Error(result.error&&result.error.message?result.error.message:'Échec du téléversement Cloudinary. Vérifiez le preset unsigned.');urls.push(result.secure_url);
+          }payload.delete(input.name);urls.forEach(function(url,i){payload.append(input.name+' — lien fichier '+(i+1),url);});
         }
-      }catch(error){
-        status.textContent='Connexion impossible. Vérifiez votre connexion Internet et réessayez. / Connection failed. Please check your internet connection and try again.';
-      }finally{
-        if(submit){submit.disabled=false;if(submit.tagName==='INPUT')submit.value=oldLabel;else submit.textContent=oldLabel;}
-      }
+        var response=await fetch(form.action,{method:'POST',body:payload,headers:{'Accept':'application/json'}});
+        if(response.ok){status.innerHTML='<strong>Demande bien reçue !</strong><br>Merci d’avoir choisi LAM ÉVÉNEMENTIEL &amp; EVENTS. Notre équipe examinera votre demande et vous contactera dans les meilleurs délais.<br><br><strong>We have received your request!</strong><br>Thank you for choosing LAM ÉVÉNEMENTIEL &amp; EVENTS. Our team will review your request and contact you as soon as possible.<br><br><em>PUISSANCE. PRESTIGE. PERFECTION.</em>';form.reset();status.scrollIntoView({behavior:'smooth',block:'center'});}
+        else{var data={};try{data=await response.json();}catch(e){}status.textContent='Votre demande n’a pas pu être envoyée. / Your request could not be sent.';if(data.errors)status.textContent+=' '+data.errors.map(function(x){return x.message;}).join(' ');}
+      }catch(error){status.textContent='Erreur : '+error.message+' — votre demande n’a pas été envoyée. / Please correct the file and try again.';}
+      finally{if(submit){submit.disabled=false;if(submit.tagName==='INPUT')submit.value=old;else submit.textContent=old;}}
     });
   });
 })();
