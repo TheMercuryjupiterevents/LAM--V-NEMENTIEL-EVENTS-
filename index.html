@@ -3895,6 +3895,72 @@ a{transition:color .2s ease}
 })();
 </script>
 
+
+<style id="lam-form-usability-refresh">
+/* Formulaires LAM — mise en page uniforme et mobile */
+#formulaire .wrap{max-width:1120px}
+#formulaire .form-panel{width:100%;max-width:940px;margin:28px auto 0!important;min-width:0}
+#formulaire .form-panel>.card{box-sizing:border-box;margin-bottom:18px}
+#formulaire .form-panel>form.form{box-sizing:border-box;width:100%;max-width:100%;padding:clamp(18px,3vw,32px);border:1px solid #e7ddcf;background:#fff;border-radius:4px;box-shadow:0 12px 32px #24190d0a}
+#formulaire .form-panel .form-section{padding:23px 0;border-top:1px solid #e9e1d7}
+#formulaire .form-panel .form-section:first-child{padding-top:0;border-top:0}
+#formulaire .form-panel .form-section>h3{margin:0 0 16px;color:#9b762d;font-size:clamp(.9rem,2vw,1.02rem);line-height:1.45;letter-spacing:.075em}
+#formulaire .form-panel .fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#formulaire .form-panel .field{min-width:0}
+#formulaire .form-panel .field.full{grid-column:1/-1}
+#formulaire .form-panel .field label,#formulaire .form-panel .group-title{display:block;margin:0 0 7px;color:#28231f;font-size:.72rem;font-weight:700;line-height:1.45;letter-spacing:.055em}
+#formulaire .form-panel .field input:not([type=checkbox]):not([type=radio]),#formulaire .form-panel .field select,#formulaire .form-panel .field textarea{box-sizing:border-box;width:100%;max-width:100%;min-height:48px;padding:12px 13px;border:1px solid #ded6cd;border-radius:5px;background:#fff;color:#211b18;font:inherit}
+#formulaire .form-panel .field textarea{min-height:112px;resize:vertical}
+#formulaire .form-panel .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px}
+#formulaire .form-panel .check{min-width:0;padding:10px 12px;border:1px solid #e8e0d6;border-radius:5px;background:#fff;line-height:1.45}
+#formulaire .form-panel input[type=checkbox],#formulaire .form-panel input[type=radio]{accent-color:#c5a04b}
+#formulaire .form-panel input[type=file]{display:block;width:100%;max-width:100%;padding:10px;border:1px dashed #d7c9b2;background:#fffdf9}
+#formulaire .form-panel .consent{display:flex;align-items:flex-start;gap:10px;line-height:1.55}
+#formulaire .form-panel .consent input{flex:0 0 auto;margin-top:4px}
+#formulaire .form-panel button[type=submit]{width:100%;min-height:50px;margin-top:14px;white-space:normal}
+.lam-form-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:10px 14px;border:1px solid #c7a45a88;border-radius:3px;background:#fff;color:#3a3024;font-size:.78rem;font-weight:700;letter-spacing:.045em;cursor:pointer}
+.lam-form-back:hover{background:#fffaf0;border-color:#bd922f}
+#formChoiceStatus{scroll-margin-top:24px}
+@media(max-width:620px){
+ #formulaire .form-panel>form.form{padding:17px!important}
+ #formulaire .form-panel .form-section{padding:19px 0}
+ #formulaire .form-panel .fieldgrid{grid-template-columns:1fr;gap:13px}
+ #formulaire .form-panel .field.full{grid-column:auto}
+ #formulaire .form-panel .checks{grid-template-columns:1fr}
+ #formulaire .form-panel .check{padding:11px}
+ .lam-form-back{width:100%;justify-content:center}
+}
+</style>
+
+<script id="lam-form-navigation-refresh">
+(function(){
+ function prepareLamForms(){
+  var directory=document.getElementById('formChoiceCards');
+  var status=document.getElementById('formChoiceStatus');
+  document.querySelectorAll('#formulaire .form-panel').forEach(function(panel){
+   if(panel.querySelector('.lam-form-back'))return;
+   var form=panel.querySelector('form.form');
+   if(!form)return;
+   var back=document.createElement('button');
+   back.type='button';
+   back.className='lam-form-back';
+   back.textContent='← RETOUR AU CHOIX DES FORMULAIRES';
+   back.setAttribute('aria-label','Retour à la liste des formulaires LAM');
+   back.addEventListener('click',function(){
+    document.querySelectorAll('#formulaire .form-panel').forEach(function(p){p.hidden=true;});
+    document.querySelectorAll('#formChoiceCards [data-show-form]').forEach(function(b){
+     b.classList.remove('primary');b.setAttribute('aria-pressed','false');
+    });
+    if(status)status.textContent='Choisissez une catégorie pour ouvrir le formulaire correspondant.';
+    if(directory)directory.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+   form.parentNode.insertBefore(back,form);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepareLamForms);
+ else prepareLamForms();
+})();
+</script>
 </body>
 </html>
 <style id="budget-color-refresh">#devis .form-section:has(select[name="Devise souhaitée"]){background:linear-gradient(135deg,#eef8ef,#edf3ff 54%,#f0f1f3)!important;border:2px solid #173a78!important;border-left:7px solid #278447!important;border-radius:16px!important;padding:22px!important;box-shadow:0 8px 24px #173a781c!important}#devis .form-section:has(select[name="Devise souhaitée"]) h3{color:#278447!important;border-bottom:2px solid #173a78!important;padding-bottom:10px!important}#devis .form-section:has(select[name="Devise souhaitée"]) label{color:#173a78!important}#devis .form-section:has(select[name="Devise souhaitée"]) select,#devis .form-section:has(select[name="Devise souhaitée"]) input{border:1.5px solid #173a7866!important;color:#278447!important;background:#fff!important}#devis .form-section:has(select[name="Devise souhaitée"]) select:focus,#devis .form-section:has(select[name="Devise souhaitée"]) input:focus{border-color:#278447!important;box-shadow:0 0 0 3px #27844724!important}</style>
