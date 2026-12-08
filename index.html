@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://formspree.io https://api.cloudinary.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://formspree.io https://api.cloudinary.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <script>
 /* Afficher l’animation de bienvenue avant l’accueil principal */
 (function(){
@@ -3112,7 +3112,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="eyebrow">Demande de contrat</div>
 <h3>Préparer mon contrat de mariage</h3>
 <p>Après discussion de votre projet et validation de la proposition, transmettez les informations de base pour que notre équipe puisse préparer un contrat adapté.</p>
-<form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST">
+<form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST" enctype="multipart/form-data">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" />
 <input type="hidden" name="_cc" value="lamofficial@hotmail.com">
 
@@ -3178,7 +3178,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <article class="card" id="recrutement-lam">
 <h3>REJOINDRE L’ÉQUIPE LAM</h3>
 <p>Vous souhaitez contribuer à la création d’événements remarquables ? Découvrez d’abord les personnes qui composent notre équipe, puis présentez votre profil à LAM ÉVÉNEMENTIEL &amp; EVENT à l’aide du formulaire de candidature ci-dessous. Chaque candidature sera étudiée par notre direction.</p>
-<form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST" style="margin-top:18px">
+<form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST" style="margin-top:18px" enctype="multipart/form-data">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" />
 <input type="hidden" name="_cc" value="lamofficial@hotmail.com">
 <input type="hidden" name="_subject" value="LAM ÉVÉNEMENTIEL & EVENTS | CANDIDATURE — REJOINDRE L’ÉQUIPE LAM">
@@ -3249,7 +3249,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <p class="small">Choisissez une note de 1 à 5 étoiles et partagez votre expérience. Votre avis sera envoyé à notre équipe pour vérification avant toute éventuelle publication.</p>
         <p class="small"><strong>Important :</strong> ce formulaire recueille votre avis, mais ne publie pas automatiquement votre commentaire sur le site.</p>
       </div>
-      <form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST">
+      <form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST" enctype="multipart/form-data">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" />
 <input type="hidden" name="_cc" value="lamofficial@hotmail.com">
         <input type="hidden" name="_subject" value="LAM ÉVÉNEMENTIEL & EVENTS | AVIS CLIENT — LAM ÉVÉNEMENTIEL & EVENT">
@@ -4915,3 +4915,266 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
 #cuisineForm .small{color:#766c60!important;line-height:1.6!important}
 @media(max-width:680px){#cuisineForm form.form{padding:15px!important;border-radius:10px!important}#cuisineForm .form-section{padding:19px 0!important}#cuisineForm .fieldgrid{grid-template-columns:1fr!important;gap:12px!important}#cuisineForm .checks,#cuisineForm .check-grid{grid-template-columns:1fr!important}#cuisineForm .lam-cuisine-visual img{max-width:min(100%,340px)!important;max-height:340px!important}#cuisineForm button[type=submit]{width:100%!important}}
 </style>
+
+
+<style id="lam-signed-form-pdf-style">
+.lam-pdf-note{margin:12px 0 0!important;padding:12px 14px!important;border-left:3px solid #c5a45a!important;background:#fffaf1!important;color:#51483b!important;font-size:.84rem!important;line-height:1.6!important}
+.lam-pdf-status{margin:10px 0 0!important;color:#51483b!important;font-size:.82rem!important}
+.lam-pdf-status[aria-busy="true"]{font-weight:700!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" crossorigin="anonymous"></script>
+<script id="lam-signed-form-pdf-v1">
+/* Après signature, transforme toutes les réponses du formulaire et les photos en PDF.
+   Le PDF est téléchargé par le client et joint à la soumission Formspree pour LAM. */
+(function(){
+  'use strict';
+  var MAX_FILES=9;
+  var MAX_PDF_BYTES=25*1024*1024;
+  var installed=new WeakSet();
+
+  function cleanText(value){
+    return String(value==null?'':value).replace(/\s+/g,' ').trim();
+  }
+  function escapeHtml(value){
+    return String(value==null?'':value).replace(/[&<>"']/g,function(ch){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function fieldLabel(el){
+    var label='';
+    if(el.labels&&el.labels.length){
+      label=Array.from(el.labels).map(function(x){return cleanText(x.textContent);}).filter(Boolean).join(' / ');
+    }
+    if(!label){
+      var wrap=el.closest('.field,.form-field,.input-group,.form-group');
+      var candidate=wrap&&wrap.querySelector('label');
+      if(candidate)label=cleanText(candidate.textContent);
+    }
+    if(!label)label=cleanText(el.getAttribute('aria-label')||el.getAttribute('placeholder')||el.name||el.id||'Champ');
+    return label.replace(/\s*\*\s*$/,'').replace(/\s+/g,' ');
+  }
+  function getFieldRows(form){
+    var rows=[],photos=[],allFiles=[];
+    Array.from(form.elements).forEach(function(el){
+      if(!el||!el.name||el.disabled)return;
+      var type=(el.type||'').toLowerCase();
+      if(['submit','button','reset','image','password'].indexOf(type)>=0)return;
+      if(type==='file'){
+        Array.from(el.files||[]).forEach(function(file){
+          allFiles.push(file);
+          rows.push({label:fieldLabel(el),value:file.name+' ('+Math.round(file.size/1024)+' Ko)'});
+          if(file.type&&file.type.indexOf('image/')===0)photos.push(file);
+        });
+        return;
+      }
+      if(type==='checkbox'||type==='radio'){
+        if(!el.checked)return;
+        var chosen=fieldLabel(el);
+        var val=cleanText(el.value);
+        rows.push({label:chosen,value:val&&val!=='on'?val:'Oui'});
+        return;
+      }
+      if(type==='select-multiple'){
+        var selected=Array.from(el.selectedOptions||[]).map(function(o){return cleanText(o.textContent);}).filter(Boolean);
+        if(selected.length)rows.push({label:fieldLabel(el),value:selected.join(', ')});
+        return;
+      }
+      if(type==='hidden'&&(!el.value||/^_/.test(el.name)))return;
+      var value=type==='select-one'?(el.selectedOptions[0]?el.selectedOptions[0].textContent:el.value):el.value;
+      value=cleanText(value);
+      if(value)rows.push({label:fieldLabel(el),value:value});
+    });
+    return {rows:rows,photos:photos,files:allFiles};
+  }
+  function readImageAsJpeg(file){
+    return new Promise(function(resolve){
+      var reader=new FileReader();
+      reader.onload=function(){
+        var img=new Image();
+        img.onload=function(){
+          try{
+            var scale=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));
+            var canvas=document.createElement('canvas');
+            canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+            canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+            var ctx=canvas.getContext('2d');
+            ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.drawImage(img,0,0,canvas.width,canvas.height);
+            resolve({data:canvas.toDataURL('image/jpeg',0.72),width:canvas.width,height:canvas.height,name:file.name});
+          }catch(e){resolve(null);}
+        };
+        img.onerror=function(){resolve(null);};
+        img.src=reader.result;
+      };
+      reader.onerror=function(){resolve(null);};
+      reader.readAsDataURL(file);
+    });
+  }
+  function makePdf(form){
+    return new Promise(async function(resolve,reject){
+      try{
+        if(!window.jspdf||!window.jspdf.jsPDF)throw new Error('Le module PDF n’est pas disponible.');
+        var data=getFieldRows(form);
+        var JsPDF=window.jspdf.jsPDF;
+        var doc=new JsPDF({orientation:'portrait',unit:'pt',format:'a4',compress:true});
+        var pageW=doc.internal.pageSize.getWidth();
+        var pageH=doc.internal.pageSize.getHeight();
+        var margin=42,usable=pageW-margin*2,y=margin;
+        function newPage(){
+          doc.addPage();y=margin;
+          doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(120,105,80);
+          doc.text('LAM ÉVÉNEMENTIEL & EVENTS',margin,26);
+          doc.setDrawColor(205,184,145);doc.line(margin,34,pageW-margin,34);
+          y=margin+8;
+        }
+        function ensure(h){if(y+h>pageH-48)newPage();}
+        doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(35,31,28);
+        doc.text('DOSSIER CLIENT — FORMULAIRE SIGNÉ',margin,y);y+=25;
+        doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(105,94,78);
+        doc.text('LAM ÉVÉNEMENTIEL & EVENTS',margin,y);y+=14;
+        doc.text('Date de génération : '+new Date().toLocaleString('fr-FR'),margin,y);y+=20;
+        doc.setDrawColor(197,164,106);doc.setLineWidth(1);doc.line(margin,y,pageW-margin,y);y+=18;
+        doc.setFontSize(10);
+        data.rows.forEach(function(row){
+          var label=cleanText(row.label)||'Réponse';
+          var value=cleanText(row.value)||'—';
+          var labelLines=doc.splitTextToSize(label,usable);
+          var valueLines=doc.splitTextToSize(value,usable-12);
+          var blockH=labelLines.length*12+valueLines.length*13+9;
+          ensure(blockH);
+          doc.setFont('helvetica','bold');doc.setTextColor(75,61,43);doc.setFontSize(9);
+          doc.text(labelLines,margin,y);y+=labelLines.length*12;
+          doc.setFont('helvetica','normal');doc.setTextColor(35,31,28);doc.setFontSize(10);
+          doc.text(valueLines,margin+10,y);y+=valueLines.length*13+9;
+        });
+        var signaturePreview=form.querySelector('.lam-signature-preview');
+        if(signaturePreview&&cleanText(signaturePreview.textContent)){
+          ensure(70);
+          y+=8;doc.setDrawColor(197,164,106);doc.line(margin,y,pageW-margin,y);y+=18;
+          doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(75,61,43);
+          doc.text('APERÇU DE LA SIGNATURE ÉLECTRONIQUE',margin,y);y+=18;
+          doc.setFont('times','italic');doc.setFontSize(20);doc.setTextColor(38,59,104);
+          doc.text(doc.splitTextToSize(cleanText(signaturePreview.textContent),usable),margin+8,y);y+=28;
+        }
+        if(data.photos.length){
+          ensure(45);y+=8;
+          doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(75,61,43);
+          doc.text('PHOTOS JOINTES AU FORMULAIRE',margin,y);y+=18;
+          for(var i=0;i<data.photos.length;i++){
+            var photo=await readImageAsJpeg(data.photos[i]);
+            if(!photo)continue;
+            var maxW=usable,maxH=300;
+            var ratio=Math.min(maxW/photo.width,maxH/photo.height,1);
+            var w=photo.width*ratio,h=photo.height*ratio;
+            ensure(h+36);
+            doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,82,70);
+            doc.text(doc.splitTextToSize(photo.name,usable),margin,y);y+=12;
+            doc.addImage(photo.data,'JPEG',margin,y,w,h,undefined,'FAST');y+=h+18;
+          }
+        }
+        var total=doc.getNumberOfPages();
+        for(var p=1;p<=total;p++){
+          doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130,120,105);
+          doc.text('Document généré à partir des réponses du client — LAM ÉVÉNEMENTIEL & EVENTS',margin,pageH-24);
+          doc.text('Page '+p+' / '+total,pageW-margin,pageH-24,{align:'right'});
+        }
+        var blob=doc.output('blob');
+        resolve({blob:blob,rows:data.rows,files:data.files});
+      }catch(err){reject(err);}
+    });
+  }
+  function attachPdf(form,blob){
+    var input=form.querySelector('input.lam-generated-pdf');
+    if(!input){
+      input=document.createElement('input');
+      input.type='file';input.name='PDF complet du formulaire signé';input.accept='application/pdf';
+      input.className='lam-generated-pdf';input.hidden=true;
+      form.appendChild(input);
+    }
+    if(typeof DataTransfer==='undefined')return false;
+    var transfer=new DataTransfer();
+    transfer.items.add(new File([blob],'LAM-dossier-client-signe.pdf',{type:'application/pdf',lastModified:Date.now()}));
+    input.files=transfer.files;
+    form.enctype='multipart/form-data';
+    return true;
+  }
+  function downloadPdf(blob){
+    var url=URL.createObjectURL(blob);
+    var link=document.createElement('a');
+    link.href=url;link.download='LAM-dossier-client-signe.pdf';
+    link.style.display='none';document.body.appendChild(link);link.click();link.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},60000);
+    return url;
+  }
+  function install(form){
+    if(installed.has(form)||!form.matches('form')||!/^https:\/\/formspree\.io\/f\//i.test(form.action||''))return;
+    installed.add(form);
+    form.enctype='multipart/form-data';
+    var signature=form.querySelector('.lam-signature');
+    if(signature){
+      var note=document.createElement('p');
+      note.className='lam-pdf-note';
+      note.textContent='Après votre signature et l’envoi du formulaire, un PDF complet réunissant vos réponses, votre signature et vos photos sera généré. Une copie sera téléchargée pour vous et jointe à votre dossier transmis à LAM.';
+      signature.appendChild(note);
+    }
+    var status=document.createElement('p');
+    status.className='lam-pdf-status';
+    status.setAttribute('aria-live','polite');
+    var submit=form.querySelector('button[type="submit"],input[type="submit"],button:not([type]),.submit-btn');
+    if(submit&&submit.parentNode)submit.parentNode.insertBefore(status,submit);
+    else form.appendChild(status);
+    form.addEventListener('submit',function(event){
+      if(form.dataset.lamPdfReady==='1'){delete form.dataset.lamPdfReady;return;}
+      if(event.defaultPrevented)return;
+      event.preventDefault();
+      if(form.dataset.lamPdfBusy==='1')return;
+      var files=getFieldRows(form).files;
+      if(files.length>MAX_FILES){
+        status.textContent='Pour joindre le PDF, veuillez limiter les pièces jointes originales à '+MAX_FILES+' fichiers au maximum.';
+        status.setAttribute('aria-busy','false');return;
+      }
+      form.dataset.lamPdfBusy='1';
+      status.textContent='Préparation de votre PDF complet signé…';
+      status.setAttribute('aria-busy','true');
+      var submitter=event.submitter;
+      makePdf(form).then(function(result){
+        if(result.blob.size>MAX_PDF_BYTES){
+          throw new Error('Le PDF dépasse la limite de 25 Mo. Réduisez la taille ou le nombre de photos, puis réessayez.');
+        }
+        var attached=attachPdf(form,result.blob);
+        downloadPdf(result.blob);
+        status.textContent=attached
+          ?'Votre PDF est téléchargé et ajouté au dossier transmis à LAM.'
+          :'Votre PDF est téléchargé. Ce navigateur ne permet pas de joindre automatiquement le PDF à la demande.';
+        status.setAttribute('aria-busy','false');
+        form.dataset.lamPdfReady='1';
+        form.dataset.lamPdfBusy='0';
+        if(typeof form.requestSubmit==='function'){
+          if(submitter)form.requestSubmit(submitter);else form.requestSubmit();
+        }else{
+          HTMLFormElement.prototype.submit.call(form);
+        }
+      }).catch(function(err){
+        form.dataset.lamPdfBusy='0';
+        status.textContent='Le PDF n’a pas pu être préparé : '+(err&&err.message?err.message:'erreur inconnue')+'. Vos réponses ne sont pas encore envoyées. Réessayez après avoir vérifié votre connexion.';
+        status.setAttribute('aria-busy','false');
+      });
+    });
+  }
+  function start(){
+    document.querySelectorAll('form[action*="formspree.io"]').forEach(install);
+    if(window.MutationObserver){
+      new MutationObserver(function(records){
+        records.forEach(function(record){
+          record.addedNodes.forEach(function(node){
+            if(node.nodeType!==1)return;
+            if(node.matches&&node.matches('form[action*="formspree.io"]'))install(node);
+            if(node.querySelectorAll)node.querySelectorAll('form[action*="formspree.io"]').forEach(install);
+          });
+        });
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
