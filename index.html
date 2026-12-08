@@ -3961,6 +3961,72 @@ a{transition:color .2s ease}
  else prepareLamForms();
 })();
 </script>
+
+<style id="lam-editorial-redesign-2026">
+/* LAM editorial redesign: presentation only. Existing content, forms, IDs and scripts are preserved. */
+:root{
+ --red:#e21b23;--red2:#b91620;--blue:#173f91;--gold:#c6a15b;
+ --ink:#191815;--muted:#6e6a62;--line:#d8d0c1;--paper:#fffefa;--max:1320px;
+ --lam-cream:#f7f4ed;--lam-navy:#102c59;--lam-anis:#a8d600;
+}
+html{scroll-padding-top:88px}
+body{background:var(--lam-cream)!important;color:var(--ink)!important;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+.wrap{width:min(var(--max),92%)}
+.nav{background:rgba(250,248,243,.97)!important;border-bottom:1px solid #c6a15b70!important;backdrop-filter:blur(12px)}
+.navin{min-height:76px;gap:24px}
+.brand{letter-spacing:.035em}
+.brand img{background:#fff!important;box-shadow:none!important}
+.navlinks{gap:clamp(10px,1.45vw,22px);font-size:.62rem;letter-spacing:.11em;color:#28251f}
+.navlinks a{padding:10px 0;border-bottom:1px solid transparent}
+.navlinks a:hover{border-color:var(--gold);color:var(--red)!important}
+.hero{background:linear-gradient(90deg,#f7f4ed 0%,#f7f4ed 48%,#eee7da 100%)!important;min-height:min(760px,calc(100vh - 76px));}
+.hero:before,.hero:after{display:none!important}
+.hero-grid{gap:clamp(28px,5vw,76px);padding:clamp(46px,7vw,90px) 0;align-items:center}
+.hero h1{font:500 clamp(2.6rem,5.1vw,5rem)/.98 Georgia,"Times New Roman",serif!important;letter-spacing:.012em!important;color:#171613!important;max-width:760px}
+.hero .eyebrow,.hero-event-label{color:#9b7737!important;letter-spacing:.2em!important}
+.tagline{font:500 clamp(1rem,1.4vw,1.2rem)/1.6 Georgia,"Times New Roman",serif!important;color:#555047}
+.hero-logo{width:min(100%,520px)!important;border-radius:2px!important;aspect-ratio:1.18!important;object-fit:contain!important;background:#fff!important;box-shadow:0 18px 50px #2d24140e!important}
+.actions{gap:12px}
+.btn{border:1px solid var(--gold)!important;border-radius:0!important;min-height:46px;padding:12px 20px!important;letter-spacing:.12em!important;font-size:.64rem!important}
+.btn.primary{background:#171613!important;border-color:#171613!important;color:#fff!important}
+.btn.primary:hover{background:var(--lam-navy)!important;border-color:var(--lam-navy)!important}
+.section{padding:clamp(48px,6vw,82px) 0!important;background:var(--paper)}
+.section.alt{background:#f0ece3!important}
+.section-head{margin-bottom:clamp(22px,3vw,38px)}
+h2{font:500 clamp(1.8rem,3.4vw,3rem)/1.08 Georgia,"Times New Roman",serif!important;letter-spacing:.01em!important;color:#211f1a}
+h3{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:.015em!important}
+.lead{color:#605b52!important;max-width:760px;line-height:1.85}
+.card,.contactbox{background:#fffefa!important;border:1px solid #d8d0c1!important;border-radius:2px!important;box-shadow:0 8px 24px #30271808!important}
+.card{padding:clamp(18px,2vw,28px)!important}
+.card p{color:#5f5a51}
+.grid{gap:clamp(14px,2vw,24px)}
+.num{color:var(--red)!important;letter-spacing:.16em!important}
+.pill{border-radius:0!important}
+.form{background:#fff!important;border:1px solid #d8d0c1!important;border-radius:2px!important;box-shadow:0 10px 32px #3027180b!important}
+.field input,.field select,.field textarea{border-radius:0!important;border-color:#d8d0c1!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 2px #c6a15b20!important}
+.footer{background:#17243a!important;color:#fff!important}
+.footer a:hover{color:#d9bd7b!important}
+@media(max-width:950px){
+ .navin{min-height:66px}
+ .hero{min-height:auto}
+ .hero-grid{padding:48px 0;gap:30px}
+ .hero-logo{width:min(100%,390px)!important;aspect-ratio:1.25!important}
+}
+@media(max-width:680px){
+ .section{padding:48px 0!important}
+ .hero-grid{padding:42px 0 52px}
+ .hero h1{font-size:clamp(2.25rem,10vw,3.5rem)!important;line-height:1.02!important}
+ .hero-logo{width:min(100%,300px)!important;margin:0 auto!important}
+ .card{padding:18px!important}
+ .navin{min-height:62px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card,.btn,.navlinks a{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+ .card:hover{box-shadow:0 14px 34px #30271812!important}
+}
+</style>
+
 </body>
 </html>
 <style id="budget-color-refresh">#devis .form-section:has(select[name="Devise souhaitée"]){background:linear-gradient(135deg,#eef8ef,#edf3ff 54%,#f0f1f3)!important;border:2px solid #173a78!important;border-left:7px solid #278447!important;border-radius:16px!important;padding:22px!important;box-shadow:0 8px 24px #173a781c!important}#devis .form-section:has(select[name="Devise souhaitée"]) h3{color:#278447!important;border-bottom:2px solid #173a78!important;padding-bottom:10px!important}#devis .form-section:has(select[name="Devise souhaitée"]) label{color:#173a78!important}#devis .form-section:has(select[name="Devise souhaitée"]) select,#devis .form-section:has(select[name="Devise souhaitée"]) input{border:1.5px solid #173a7866!important;color:#278447!important;background:#fff!important}#devis .form-section:has(select[name="Devise souhaitée"]) select:focus,#devis .form-section:has(select[name="Devise souhaitée"]) input:focus{border-color:#278447!important;box-shadow:0 0 0 3px #27844724!important}</style>
