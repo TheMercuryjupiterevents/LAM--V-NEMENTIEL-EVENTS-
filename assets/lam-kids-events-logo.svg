@@ -3,6 +3,7 @@
 <desc id="desc">Logo circulaire sur fond blanc, contour bleu royal, deux enfants stylisés bleu et rose, LAM en rouge et jaune, KIDS bleu royal et EVENTS orange.</desc>
 <rect width="1254" height="1254" fill="#fff"/>
 <circle cx="627" cy="627" r="580" fill="none" stroke="#1738c5" stroke-width="24"/>
+<g transform="translate(219.45 219.45) scale(.65)">
 <!-- Enfant bleu : tête, bras levés et silhouette -->
 <g transform="translate(0 78) scale(1 .7)" fill="#1738c5" stroke="#1738c5" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="476" cy="354" r="69" stroke="none"/>
@@ -26,4 +27,5 @@
 <path d="M1060 753 L1088 803 L1032 803 Z" fill="#8716bd"/>
 <!-- EVENTS orange, centré -->
 <text x="627" y="978" text-anchor="middle" fill="#f47700" font-family="Arial,Helvetica,sans-serif" font-size="132" font-weight="800" letter-spacing="2">EVENTS</text>
+</g>
 </svg>
