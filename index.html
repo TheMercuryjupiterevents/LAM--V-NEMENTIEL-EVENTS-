@@ -3963,67 +3963,80 @@ a{transition:color .2s ease}
 </script>
 
 <style id="lam-editorial-redesign-2026">
-/* LAM editorial redesign: presentation only. Existing content, forms, IDs and scripts are preserved. */
-:root{
- --red:#e21b23;--red2:#b91620;--blue:#173f91;--gold:#c6a15b;
- --ink:#191815;--muted:#6e6a62;--line:#d8d0c1;--paper:#fffefa;--max:1320px;
- --lam-cream:#f7f4ed;--lam-navy:#102c59;--lam-anis:#a8d600;
-}
-html{scroll-padding-top:88px}
-body{background:var(--lam-cream)!important;color:var(--ink)!important;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-.wrap{width:min(var(--max),92%)}
-.nav{background:rgba(250,248,243,.97)!important;border-bottom:1px solid #c6a15b70!important;backdrop-filter:blur(12px)}
-.navin{min-height:76px;gap:24px}
-.brand{letter-spacing:.035em}
-.brand img{background:#fff!important;box-shadow:none!important}
-.navlinks{gap:clamp(10px,1.45vw,22px);font-size:.62rem;letter-spacing:.11em;color:#28251f}
-.navlinks a{padding:10px 0;border-bottom:1px solid transparent}
-.navlinks a:hover{border-color:var(--gold);color:var(--red)!important}
-.hero{background:linear-gradient(90deg,#f7f4ed 0%,#f7f4ed 48%,#eee7da 100%)!important;min-height:min(760px,calc(100vh - 76px));}
-.hero:before,.hero:after{display:none!important}
-.hero-grid{gap:clamp(28px,5vw,76px);padding:clamp(46px,7vw,90px) 0;align-items:center}
-.hero h1{font:500 clamp(2.6rem,5.1vw,5rem)/.98 Georgia,"Times New Roman",serif!important;letter-spacing:.012em!important;color:#171613!important;max-width:760px}
-.hero .eyebrow,.hero-event-label{color:#9b7737!important;letter-spacing:.2em!important}
-.tagline{font:500 clamp(1rem,1.4vw,1.2rem)/1.6 Georgia,"Times New Roman",serif!important;color:#555047}
-.hero-logo{width:min(100%,520px)!important;border-radius:2px!important;aspect-ratio:1.18!important;object-fit:contain!important;background:#fff!important;box-shadow:0 18px 50px #2d24140e!important}
-.actions{gap:12px}
-.btn{border:1px solid var(--gold)!important;border-radius:0!important;min-height:46px;padding:12px 20px!important;letter-spacing:.12em!important;font-size:.64rem!important}
-.btn.primary{background:#171613!important;border-color:#171613!important;color:#fff!important}
+/* Editorial layout adapted to LAM's real HTML structure. Visual overrides only. */
+:root{--lam-paper:#f8f5ee;--lam-cream:#f3eee4;--lam-ink:#201e19;--lam-muted:#6d675e;--lam-gold:#c4a36a;--lam-navy:#102c59;--lam-anis:#a8d600}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--lam-paper)!important;color:var(--lam-ink)!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1.65}
+.nav{background:rgba(248,245,238,.97)!important;border-bottom:1px solid #c4a36a88!important;backdrop-filter:blur(14px)}
+.navin{min-height:74px!important;max-width:1320px;margin:auto}
+.brand{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:.06em}
+.navlinks{gap:clamp(9px,1.35vw,20px)!important;font-size:.62rem!important;letter-spacing:.12em!important}
+.navlinks a{color:#302b23!important;border-bottom:1px solid transparent;padding:9px 0}
+.navlinks a:hover{color:#a47c3e!important;border-color:var(--lam-gold)}
+.hero{min-height:660px!important;background:linear-gradient(110deg,#f8f5ee 0%,#f8f5ee 55%,#eee5d6 100%)!important;overflow:hidden}
+.hero:before,.hero:after{display:none!important;content:none!important}
+.hero .hero-grid.lam-hero-centered{width:min(1240px,90%)!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr)!important;grid-template-areas:"copy emblem"!important;align-items:center!important;justify-content:stretch!important;gap:clamp(28px,5vw,76px)!important;text-align:left!important;padding:70px 0!important}
+.hero .lam-hero-brand{grid-area:copy!important;align-items:flex-start!important;text-align:left!important;max-width:720px!important}
+.hero .lam-wheat-emblem{grid-area:emblem!important;width:min(100%,440px)!important;aspect-ratio:1!important;margin:0 auto!important;padding:12px!important;border:2px solid #c4a36a!important;border-radius:50%!important;background:#fffefa!important;box-shadow:0 0 0 7px #ffffffb8,0 16px 45px #30241418!important}
+.hero .lam-wheat-emblem>.hero-logo{width:100%!important;height:100%!important;max-width:100%!important;aspect-ratio:1!important;object-fit:contain!important;border-radius:50%!important;background:#fffefa!important;box-shadow:none!important}
+.hero .lam-hero-brand h1{font:500 clamp(4rem,8vw,7rem)/.92 Georgia,"Times New Roman",serif!important;letter-spacing:.015em!important;margin:0 0 5px!important}
+.hero .lam-hero-event{font:500 clamp(1.7rem,3.5vw,3rem)/1.05 Georgia,"Times New Roman",serif!important;letter-spacing:.08em!important}
+.hero .lam-hero-events{font:600 clamp(1rem,1.8vw,1.45rem)/1.3 Arial,sans-serif!important;letter-spacing:.35em!important}
+.hero .lam-hero-slogan{font:600 .72rem/1.6 Arial,sans-serif!important;letter-spacing:.18em!important;color:#7e633c!important;margin:22px 0 12px!important}
+.hero .lead{font-size:.95rem!important;max-width:650px!important;color:#625b50!important;line-height:1.9!important}
+.actions.lam-main-actions{justify-content:flex-start!important;gap:10px!important;margin-top:25px!important}
+.btn{min-height:44px!important;padding:12px 17px!important;border:1px solid var(--lam-gold)!important;border-radius:0!important;background:transparent!important;color:#332b20!important;font-size:.61rem!important;letter-spacing:.12em!important}
+.btn.primary{background:#1e1c18!important;border-color:#1e1c18!important;color:#fff!important}
 .btn.primary:hover{background:var(--lam-navy)!important;border-color:var(--lam-navy)!important}
-.section{padding:clamp(48px,6vw,82px) 0!important;background:var(--paper)}
+.section{padding:clamp(48px,6vw,78px) 0!important;background:#fffefa}
 .section.alt{background:#f0ece3!important}
-.section-head{margin-bottom:clamp(22px,3vw,38px)}
-h2{font:500 clamp(1.8rem,3.4vw,3rem)/1.08 Georgia,"Times New Roman",serif!important;letter-spacing:.01em!important;color:#211f1a}
-h3{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:.015em!important}
-.lead{color:#605b52!important;max-width:760px;line-height:1.85}
-.card,.contactbox{background:#fffefa!important;border:1px solid #d8d0c1!important;border-radius:2px!important;box-shadow:0 8px 24px #30271808!important}
-.card{padding:clamp(18px,2vw,28px)!important}
-.card p{color:#5f5a51}
-.grid{gap:clamp(14px,2vw,24px)}
-.num{color:var(--red)!important;letter-spacing:.16em!important}
+.section.dark{background:#172b4d!important;color:#fff!important}
+.section-head{margin-bottom:clamp(22px,3vw,38px)!important}
+.section h2,.section-head h2{font:500 clamp(1.8rem,3.2vw,2.8rem)/1.1 Georgia,"Times New Roman",serif!important;letter-spacing:.015em!important;color:#25221d!important}
+.section .lead{color:#625c53!important}
+.card,.contactbox,.tool-card,.creator-card{border:1px solid #ddd4c5!important;border-radius:2px!important;background:#fffefa!important;box-shadow:0 8px 26px #3024140a!important}
+.card{padding:clamp(18px,2vw,27px)!important}
+.grid{gap:clamp(14px,2vw,24px)!important}
+.grid2,.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.num{color:#a77e3e!important}
 .pill{border-radius:0!important}
-.form{background:#fff!important;border:1px solid #d8d0c1!important;border-radius:2px!important;box-shadow:0 10px 32px #3027180b!important}
-.field input,.field select,.field textarea{border-radius:0!important;border-color:#d8d0c1!important}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 2px #c6a15b20!important}
-.footer{background:#17243a!important;color:#fff!important}
-.footer a:hover{color:#d9bd7b!important}
-@media(max-width:950px){
- .navin{min-height:66px}
- .hero{min-height:auto}
- .hero-grid{padding:48px 0;gap:30px}
- .hero-logo{width:min(100%,390px)!important;aspect-ratio:1.25!important}
+#lam-group.lam-group-section{background:#f5f1e8!important;border-top:1px solid #d8c7a6!important;border-bottom:1px solid #d8c7a6!important}
+#lam-group .lam-group-heading{grid-template-columns:.8fr 1.2fr!important}
+#lam-group .lam-division{border-radius:2px!important;box-shadow:0 8px 25px #3024140a!important;padding:25px!important}
+#lam-group .lam-division:before{width:3px!important}
+.form,.form-panel{background:linear-gradient(135deg,#fffefa 0%,#f4e7c9 100%)!important;border:1px solid #c4a36a!important;border-radius:2px!important;box-shadow:0 10px 30px #3024140d!important}
+.form{padding:clamp(18px,2.4vw,30px)!important}
+.form-section{background:#fffefa!important}
+.field input,.field select,.field textarea{border:1px solid #d4c7ae!important;border-radius:0!important;background:#fffefa!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b68f50!important;box-shadow:0 0 0 2px #c4a36a22!important}
+.payment-policy-section{background:var(--lam-navy)!important;color:#fff!important}
+.payment-policy-section .payment-kicker,.payment-policy-section .payment-title,.payment-policy-section .payment-intro,.payment-policy-section .payment-policy-signature{color:#fff!important}
+.payment-policy-section .payment-policy-card{background:#173968!important;border:1px solid #a8d600!important;border-top:4px solid #a8d600!important;color:#fff!important;box-shadow:none!important}
+.payment-policy-section .payment-policy-number,.payment-policy-section .payment-policy-card h3,.payment-policy-section .payment-policy-card p{color:#fff!important}
+.payment-policy-section .payment-policy-card.balance{border-top-color:#fff!important}
+.payment-policy-section .payment-policy-note{background:#a8d600!important;color:#14233b!important;border-left:4px solid #fff!important}
+.payment-policy-section .payment-policy-note strong{color:#14233b!important}
+.payment-policy-inline{background:#edf5d9!important;border-color:#a8d600!important}
+.footer{background:#172b4d!important;color:#fff!important}
+.footer a:hover{color:#dfc58f!important}
+@media(max-width:900px){
+ .hero{min-height:auto!important}
+ .hero .hero-grid.lam-hero-centered{gap:28px!important;padding:54px 0!important}
+ .hero .lam-wheat-emblem{width:min(100%,340px)!important}
 }
 @media(max-width:680px){
+ .navin{min-height:64px!important}
+ .hero .hero-grid.lam-hero-centered{width:min(90%,520px)!important;grid-template-columns:1fr!important;grid-template-areas:"copy" "emblem"!important;text-align:center!important;padding:42px 0 50px!important;gap:24px!important}
+ .hero .lam-hero-brand{align-items:center!important;text-align:center!important}
+ .hero .lam-hero-brand h1{font-size:clamp(3.8rem,18vw,5.4rem)!important}
+ .hero .lam-wheat-emblem{width:min(78vw,300px)!important}
+ .hero .lead{font-size:.88rem!important}
+ .actions.lam-main-actions{justify-content:center!important}
  .section{padding:48px 0!important}
- .hero-grid{padding:42px 0 52px}
- .hero h1{font-size:clamp(2.25rem,10vw,3.5rem)!important;line-height:1.02!important}
- .hero-logo{width:min(100%,300px)!important;margin:0 auto!important}
- .card{padding:18px!important}
- .navin{min-height:62px}
-}
-@media(prefers-reduced-motion:no-preference){
- .card,.btn,.navlinks a{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
- .card:hover{box-shadow:0 14px 34px #30271812!important}
+ #lam-group .lam-group-heading{grid-template-columns:1fr!important}
+ #lam-group .lam-group-grid{grid-template-columns:1fr!important}
+ .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+ .form{padding:18px!important}
 }
 </style>
 
