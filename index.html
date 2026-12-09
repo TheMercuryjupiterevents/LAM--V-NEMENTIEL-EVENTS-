@@ -5127,6 +5127,7 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
 (function(){
   'use strict';
   var MAX_FILES=9;
+  var MAX_INSPIRATION_PHOTOS=3;
   var MAX_PDF_BYTES=10*1024*1024;
   var installed=new WeakSet();
 
@@ -5336,6 +5337,11 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
       event.preventDefault();
       if(form.dataset.lamPdfBusy==='1')return;
       var files=getFieldRows(form).files;
+      var imageFiles=files.filter(function(file){return file.type&&file.type.indexOf('image/')===0;});
+      if(imageFiles.length>MAX_INSPIRATION_PHOTOS){
+        status.textContent='Vous pouvez joindre un maximum de 3 photos d’inspiration. Retirez les photos supplémentaires, puis réessayez.';
+        status.setAttribute('aria-busy','false');return;
+      }
       if(files.length>MAX_FILES){
         status.textContent='Pour joindre le PDF, veuillez limiter les pièces jointes originales à '+MAX_FILES+' fichiers au maximum.';
         status.setAttribute('aria-busy','false');return;
