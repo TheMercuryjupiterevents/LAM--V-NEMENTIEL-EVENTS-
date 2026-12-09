@@ -5592,5 +5592,77 @@ a:hover{color:#D71920!important}
 .hero .lam-hero-slogan .lam-hay{color:#000000!important;-webkit-text-fill-color:#000000!important}
 .hero .lam-hero-slogan .lam-ti{color:#D71920!important;-webkit-text-fill-color:#D71920!important}
 </style>
+
+<style id="lam-wide-forms-dec-2026">
+/* LAM — largeur harmonisée de tous les formulaires */
+#formulaire,
+#formulaire .form-panel,
+#cuisineForm,
+.form-panel,
+.form-container,
+.form-wrapper,
+.form-card,
+.form-wrap {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:min(96vw,1500px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+form.form,
+form:not([class*="search"]):not([role="search"]) {
+  box-sizing:border-box!important;
+  display:block;
+  width:100%!important;
+  max-width:min(96vw,1450px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.form-panel,
+.form-card,
+.form-wrapper {
+  padding-left:clamp(8px,1.4vw,22px)!important;
+  padding-right:clamp(8px,1.4vw,22px)!important;
+}
+form.form .field,
+form.form .form-section,
+form.form .form-grid,
+form.form .grid {
+  min-width:0;
+}
+form.form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+form.form select,
+form.form textarea,
+form:not([class*="search"]) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+form:not([class*="search"]) select,
+form:not([class*="search"]) textarea {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-height:46px;
+}
+form.form textarea,
+form textarea { min-height:120px; }
+@media (min-width:900px) {
+  form.form { padding:clamp(26px,3vw,46px)!important; }
+}
+@media (max-width:700px) {
+  #formulaire,
+  #formulaire .form-panel,
+  #cuisineForm,
+  .form-panel,
+  .form-container,
+  .form-wrapper,
+  .form-card,
+  .form-wrap,
+  form.form,
+  form:not([class*="search"]){
+    width:100%!important;
+    max-width:100%!important;
+  }
+  form.form { padding:16px!important; }
+}
+</style>
+
 </body>
 </html>
