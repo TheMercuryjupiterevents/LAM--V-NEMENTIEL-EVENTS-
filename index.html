@@ -2852,7 +2852,7 @@ document.addEventListener('DOMContentLoaded',function(){
      <div class="field"><label for="lamInspDecor">Décoration souhaitée</label><select id="lamInspDecor" name="Décoration souhaitée"><option>J’ai besoin de conseils</option><option>Décoration de table et centres de table</option><option>Fleurs et bougies</option><option>Arche ou arrière-plan photo</option><option>Ballons et décor festif</option><option>Décoration complète du lieu</option></select></div>
      <div class="field full"><label for="lamInspDetails">Votre idée ou vos questions</label><textarea id="lamInspDetails" name="Idées et besoins" placeholder="Ex. : Je souhaite organiser un dîner élégant, mais j’ai besoin d’aide pour choisir les fleurs, les couleurs et la disposition de la table."></textarea></div>
     </div></div>
-    <label class="consent"><input type="checkbox" id="lamInspConsent" required><span>J’accepte que LAM ÉVÉNEMENTIEL &amp; EVENT me contacte au sujet de cette demande. *</span></label>
+    <label class="consent"><input type="checkbox" id="lamInspConsent" name="Consentement de contact" value="Oui" required><span>J’accepte que LAM ÉVÉNEMENTIEL &amp; EVENT me contacte au sujet de cette demande. *</span></label>
     <button type="submit" class="btn primary">Envoyer ma demande par e-mail</button>
     <p class="small">Les champs marqués d’un astérisque sont obligatoires. Votre demande sera transmise à notre équipe par e-mail.</p>
    </form>
@@ -2987,7 +2987,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="field"><label for="moodNotes">Inspirations / détails</label><textarea id="moodNotes" placeholder="Décrivez l’ambiance, les fleurs, les lumières ou la décoration souhaitée…"></textarea></div>
 <p class="tool-status" id="moodStatus" aria-live="polite">Vous pouvez joindre ces préférences à votre demande par e-mail.</p>
 </article>
-<article class="tool-card" id="service-traiteur">
+<article class="tool-card" id="service-traiteur-tool">
 <div class="eyebrow">03 — Service culinaire</div><h3>Service traiteur</h3>
 <p>Une proposition culinaire à adapter au type d’événement, au nombre d’invités et à votre budget.</p>
 <ul class="menu-list"><li><strong>Réceptions & cocktails</strong><br><span class="small">Bouchées salées, amuse-bouches et petites pièces</span></li><li><strong>Buffets & repas</strong><br><span class="small">Entrées, plats, accompagnements et menus personnalisés</span></li><li><strong>Douceurs & desserts</strong><br><span class="small">Gâteaux, mignardises et table sucrée</span></li><li><strong>Boissons & service</strong><br><span class="small">Organisation du service selon le projet</span></li></ul>
@@ -3873,13 +3873,15 @@ a{transition:color .2s ease}
   document.querySelectorAll('form[action*="formspree.io"]').forEach(function(form){
     if(form.dataset.lamConfirmationReady==='1')return;form.dataset.lamConfirmationReady='1';
     form.addEventListener('submit',async function(event){
+      /* Les formulaires avec signature passent d’abord par le générateur PDF. */
+      if(form.querySelector('.lam-signature'))return;
       event.preventDefault();var submit=form.querySelector('button[type="submit"],input[type="submit"]');
       var old=submit?(submit.tagName==='INPUT'?submit.value:submit.textContent):'';
       var status=form.querySelector('.lam-form-confirmation');
       if(!status){status=document.createElement('div');status.className='lam-form-confirmation';status.setAttribute('role','status');status.style.cssText='margin:18px 0;padding:18px;border:1px solid #c5a46d;background:#faf7f0;color:#24211d;line-height:1.7;';form.insertBefore(status,form.firstChild);}
       status.textContent='Téléversement des fichiers et envoi… / Uploading files and sending…';if(submit){submit.disabled=true;if(submit.tagName==='INPUT')submit.value='Envoi…';else submit.textContent='Envoi…';}
       try{var payload=new FormData(form);[' _template','_captcha','_honey'].forEach(function(name){payload.delete(name.trim());});var inputs=Array.from(form.querySelectorAll('input[type="file"]'));
-        for(var input of inputs){var files=Array.from(input.files||[]);if(!files.length)continue;var urls=[];
+        for(var input of inputs){if(input.classList.contains('lam-generated-pdf'))continue;var files=Array.from(input.files||[]);if(!files.length)continue;var urls=[];
           for(var file of files){if(file.size>10*1024*1024)throw new Error('Fichier supérieur à 10 Mo : '+file.name);
             var fd=new FormData();fd.append('file',file);fd.append('upload_preset',UPLOAD_PRESET);
             var ur=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD_NAME+'/auto/upload',{method:'POST',body:fd});var result={};try{result=await ur.json();}catch(e){}
