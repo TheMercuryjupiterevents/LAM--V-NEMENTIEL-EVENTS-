@@ -5185,7 +5185,7 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
     return {rows:rows,photos:photos,files:allFiles};
   }
   function readImageAsJpeg(file){
-    return new Promise(function(resolve){
+    return new Promise(function(resolve,reject){
       var reader=new FileReader();
       reader.onload=function(){
         var img=new Image();
@@ -5196,15 +5196,16 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
             canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
             canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
             var ctx=canvas.getContext('2d');
+            if(!ctx)throw new Error('Impossible de traiter la photo '+file.name+'.');
             ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
             ctx.drawImage(img,0,0,canvas.width,canvas.height);
             resolve({data:canvas.toDataURL('image/jpeg',0.72),width:canvas.width,height:canvas.height,name:file.name});
-          }catch(e){resolve(null);}
+          }catch(e){reject(new Error('La photo « '+file.name+' » ne peut pas être intégrée au PDF. Utilisez une image JPG ou PNG.'));}
         };
-        img.onerror=function(){resolve(null);};
+        img.onerror=function(){reject(new Error('La photo « '+file.name+' » ne peut pas être lue. Utilisez une image JPG ou PNG.'));};
         img.src=reader.result;
       };
-      reader.onerror=function(){resolve(null);};
+      reader.onerror=function(){reject(new Error('Impossible de lire la photo « '+file.name+' ».'))};
       reader.readAsDataURL(file);
     });
   }
@@ -5268,7 +5269,7 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
           doc.text('PHOTOS JOINTES AU FORMULAIRE',margin,y);y+=18;
           for(var i=0;i<data.photos.length;i++){
             var photo=await readImageAsJpeg(data.photos[i]);
-            if(!photo)continue;
+            if(!photo)throw new Error('Une photo sélectionnée n’a pas pu être intégrée au PDF.');
             var maxW=usable,maxH=300;
             var ratio=Math.min(maxW/photo.width,maxH/photo.height,1);
             var w=photo.width*ratio,h=photo.height*ratio;
@@ -5345,7 +5346,7 @@ article.card:has(button[data-show-form="kidsForm"]) .btn{background:var(--kids-y
       var submitter=event.submitter;
       makePdf(form).then(function(result){
         if(result.blob.size>MAX_PDF_BYTES){
-          throw new Error('Le PDF dépasse la limite de 25 Mo. Réduisez la taille ou le nombre de photos, puis réessayez.');
+          throw new Error('Le PDF dépasse la limite de 10 Mo. Réduisez la taille ou le nombre de photos, puis réessayez.');
         }
         var attached=attachPdf(form,result.blob);
         if(!attached){
