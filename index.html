@@ -3060,27 +3060,34 @@ hr{border:0;border-top:1px solid var(--lam-line)}
 
 <script id="lam-inspiration-form-handler">/* Envoi natif FormSubmit : les champs et la signature partent ensemble. */</script>
 
-<script>
-function showEventForm(target){
-  var ids=['photographyForm','prestigeForm','privateForm','corporateForm','kidsForm','minorForm','charcuterieForm','weddingForm','coutureForm','cuisineForm','decorationForm','patisserieForm','locationForm','modificationForm','menuCreatorForm'];
-  ids.forEach(function(id){var panel=document.getElementById(id);if(panel)panel.hidden=(id!==target);});
-  document.querySelectorAll('[data-show-form]').forEach(function(button){
-    var active=button.getAttribute('data-show-form')===target;
-    button.classList.toggle('primary',active);
-    button.setAttribute('aria-pressed',active?'true':'false');
-  });
+<script id="lam-form-activation-fixed">
+(function(){
+ function openLamForm(target){
+  var panels=document.querySelectorAll('#formulaire .form-panel');
   var selected=document.getElementById(target);
-  var status=document.getElementById('formChoiceStatus');
-  if(status&&selected){var heading=selected.querySelector('.lam-photo-form-intro h2')||selected.querySelector('h3');status.textContent='Formulaire sélectionné : '+(heading?heading.textContent.trim():'votre événement')+'.';}
-  if(selected){setTimeout(function(){selected.scrollIntoView({behavior:'auto',block:'start'});},50);}
-  return false;
-}
-document.addEventListener('DOMContentLoaded',function(){
-  document.querySelectorAll('[data-show-form]').forEach(function(button){
-    button.addEventListener('click',function(){showEventForm(button.getAttribute('data-show-form'));});
+  if(!selected || !selected.classList.contains('form-panel')) return;
+  panels.forEach(function(panel){panel.hidden=(panel!==selected);});
+  document.querySelectorAll('#formChoiceCards [data-show-form]').forEach(function(button){
+   var active=button.getAttribute('data-show-form')===target;
+   button.classList.toggle('primary',active);
+   button.setAttribute('aria-pressed',active?'true':'false');
   });
-});
-</script>
+  var status=document.getElementById('formChoiceStatus');
+  if(status){
+   var heading=selected.querySelector('.lam-photo-form-intro h2')||selected.querySelector('h3');
+   status.textContent='Formulaire sélectionné : '+(heading?heading.textContent.trim():'votre demande')+'.';
+  }
+  selected.hidden=false;
+  window.setTimeout(function(){selected.scrollIntoView({behavior:'smooth',block:'start'});},80);
+ }
+ window.showEventForm=openLamForm;
+ document.addEventListener('click',function(event){
+  var button=event.target.closest && event.target.closest('#formChoiceCards [data-show-form]');
+  if(!button)return;
+  event.preventDefault();
+  openLamForm(button.getAttribute('data-show-form'));
+ });
+})();
 
 
 <section id="partenariats" class="section alt">
