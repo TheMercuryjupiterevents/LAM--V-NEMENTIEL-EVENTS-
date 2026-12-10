@@ -40,6 +40,24 @@ body{font-family:Georgia,serif}
 .skip{font-family:'Bodoni Moda','Didot',Georgia,serif!important;font-weight:500!important;letter-spacing:.04em!important;text-transform:none!important}
 </style>
 
+
+<style id="lam-welcome-refonte-responsive">
+.screen{background:radial-gradient(ellipse at 50% 38%,#fffdf7 0%,#fff8eb 72%,#f1e4cb 100%)}
+.skip{background:#D71920;border:2px solid #F28C28;color:#fff;box-shadow:0 8px 22px #6f271b22;padding:13px 26px;font-size:clamp(13px,2.2vw,18px)}
+.skip:focus-visible{outline:3px solid #1746A2;outline-offset:4px}
+.art{filter:drop-shadow(0 12px 22px rgba(91,58,20,.06))}
+.headline{fill:#302820}
+.welcome{fill:#8E1B24!important;font-size:50px!important;letter-spacing:1px}
+.motto{fill:#8E1B24!important;font-size:31px!important;letter-spacing:1px}
+@media(max-width:600px){
+ .screen{min-height:100svh}
+ .art{width:100%;height:100%;preserveAspectRatio:xMidYMid meet}
+ .skip{top:max(22px,env(safe-area-inset-top));right:5%;padding:11px 20px}
+ .welcome{font-size:48px!important}
+ .motto{font-size:29px!important}
+}
+@media(prefers-reduced-motion:reduce){.sun-rays,.sun-disc,.arch-lines,.triangle-lines,.branding,.welcome,.divider,.motto{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
 </head>
 <body>
 <main class="screen" aria-label="Bienvenue chez LAM Événementiel & Event">
@@ -71,12 +89,12 @@ body{font-family:Georgia,serif}
  <text x="450" y="1070" fill="#123fbd" font-family="Georgia,serif" font-size="26" font-weight="bold" textLength="255" lengthAdjust="spacingAndGlyphs">ÉVÉNEMENTIEL</text>
  <text x="450" y="1115" fill="#f36b16" font-family="Georgia,serif" font-size="31" font-weight="bold" textLength="205" lengthAdjust="spacingAndGlyphs">&amp; EVENTS</text>
 </g>
-\n<text class="welcome" x="450" y="1460" text-anchor="middle" fill="#b51659" font-family="cursive" font-style="italic" font-size="61">Bienvenue chez LAM</text>
+\n<text class="welcome" x="450" y="1460" text-anchor="middle" fill="#b51659" font-family="cursive" font-style="italic" font-size="48" textLength="600" lengthAdjust="spacingAndGlyphs">Bienvenue chez LAM</text>
 <g class="divider" fill="none" stroke="#741b27" stroke-width="3" stroke-linecap="round">
  <path d="M260 1525H410 M490 1525H640"/>
  <path d="M450 1513l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#741b27" stroke="none"/>
 </g>
-<text class="motto" x="450" y="1600" text-anchor="middle" fill="#741b27" font-family="cursive" font-style="italic" font-size="42">PUISSANCE. PRESTIGE. PERFECTION.</text>
+<text class="motto" x="450" y="1600" text-anchor="middle" fill="#741b27" font-family="cursive" font-style="italic" font-size="30" textLength="680" lengthAdjust="spacingAndGlyphs">PUISSANCE. PRESTIGE. PERFECTION.</text>
 </svg>
 </main>
 
