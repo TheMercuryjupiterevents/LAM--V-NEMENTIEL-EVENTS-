@@ -3365,6 +3365,22 @@ hr{border:0;border-top:1px solid var(--lam-line)}
 <div class="eyebrow">Votre projet, en toute simplicité</div>
 <h2>DES OUTILS POUR PRÉPARER VOTRE ÉVÉNEMENT.</h2>
 <p class="lead">Préparez votre demande, rassemblez vos inspirations et échangez avec notre équipe. Les demandes restent soumises à confirmation par LAM ÉVÉNEMENTIEL & EVENT.</p>
+<div class="lam-client-access-request" id="lam-client-access-request" style="margin:28px 0;padding:24px;border:1px solid #d9c99d;border-radius:16px;background:#fffdf7">
+ <div class="eyebrow">Espace client · Accès sur validation</div>
+ <h3>DEMANDER MON ACCÈS CLIENT LAM</h3>
+ <p>Vous avez déjà envoyé un formulaire de demande de service ? Transmettez vos coordonnées ci-dessous. L’équipe LAM vérifiera votre demande et vous confirmera personnellement les prochaines étapes par e-mail.</p>
+ <form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST">
+  <input type="hidden" name="_subject" value="LAM ÉVÉNEMENTIEL & EVENTS — DEMANDE D’ACCÈS CLIENT">
+  <input type="hidden" name="Type de demande" value="Demande de validation d’accès client">
+  <div class="field"><label for="lamClientAccessName">Nom complet *</label><input id="lamClientAccessName" name="Nom complet" type="text" autocomplete="name" required></div>
+  <div class="field"><label for="lamClientAccessEmail">Adresse e-mail utilisée dans le formulaire de service *</label><input id="lamClientAccessEmail" name="E-mail client" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="lamClientAccessService">Service demandé *</label><select id="lamClientAccessService" name="Service demandé" required><option value="">Choisir le service</option><option>Organisation d’événement</option><option>Mariage</option><option>Événement privé ou professionnel</option><option>LAM Kids Events</option><option>Décoration événementielle</option><option>Service traiteur / cuisine</option><option>Pâtisserie</option><option>Photographie</option><option>Couture</option><option>Autre service LAM</option></select></div>
+  <div class="field"><label for="lamClientAccessReference">Référence ou date d’envoi du formulaire (si connue)</label><input id="lamClientAccessReference" name="Référence ou date d’envoi" type="text" placeholder="Facultatif"></div>
+  <label class="check"><input type="checkbox" name="Confirmation" value="Je confirme avoir envoyé une demande de service à LAM." required> Je confirme avoir envoyé une demande de service à LAM.</label>
+  <button class="btn primary" type="submit">ENVOYER MA DEMANDE D’ACCÈS</button>
+  <p class="small">L’envoi ne débloque pas automatiquement un espace privé. LAM vérifie la demande et communique directement la décision au client.</p>
+ </form>
+</div>
 <div class="tools-grid">
 <article class="tool-card" id="demande-date">
 <div class="eyebrow">01 — Première prise de contact</div><h3>Demander une date</h3>
