@@ -1846,6 +1846,7 @@ hr{border:0;border-top:1px solid var(--lam-line)}
 <article class="card"><div class="lam-form-tag">Famille & vie privée</div><h3>ÉVÉNEMENTS PRIVÉS</h3><p>Anniversaires, baptêmes, dîners privés et célébrations familiales.</p><button class="btn" type="button" data-show-form="privateForm" aria-controls="privateForm" aria-pressed="false">Choisir ce formulaire</button></article>
 <article class="card"><div class="lam-form-tag">Professionnel & institutionnel</div><h3>ENTREPRISES & INSTITUTIONS</h3><p>Conférences, réunions, cérémonies officielles et événements d’entreprise.</p><button class="btn" type="button" data-show-form="corporateForm" aria-controls="corporateForm" aria-pressed="false">Choisir ce formulaire</button></article>
 <article class="card"><div class="lam-form-tag">Enfants & adolescents · 1 à 16 ans</div><h3>LAM KIDS EVENTS</h3><p>Anniversaires et fêtes pour enfants : décoration, animations, gourmandises et souvenirs.</p><button class="btn" type="button" data-show-form="kidsForm" aria-controls="kidsForm" aria-pressed="false">Choisir LAM KIDS</button></article>
+<article class="card" style="border-color:#9edcf0!important;background:linear-gradient(145deg,#f1fbff,#fff8fc,#fffdf0)!important"><div class="lam-form-tag" style="color:#4c9bb8">Célébration religieuse & familiale</div><h3 style="color:#438eae">LAM COMMUNION</h3><p>Organisation et réception de première communion : décoration, service traiteur, pâtisserie et coordination de votre célébration.</p><button class="btn primary" type="button" style="background:#438eae!important;border-color:#438eae!important" data-show-form="communionForm" aria-controls="communionForm" aria-pressed="false">Choisir LAM COMMUNION</button></article>
 <article class="card"><div class="lam-form-tag">Demande encadrée par un adulte</div><h3>LAM POUR MINEUR</h3><p>Formulaire destiné aux demandes concernant un mineur, rempli et validé par son parent ou responsable légal.</p><button class="btn" type="button" data-show-form="minorForm" aria-controls="minorForm" aria-pressed="false">Accéder au formulaire mineur</button></article>
 </div>
 </section>
@@ -1873,6 +1874,65 @@ hr{border:0;border-top:1px solid var(--lam-line)}
 </div>
 <p id="formChoiceStatus" class="small" role="status" aria-live="polite">Sélectionnez une catégorie pour ouvrir le formulaire correspondant.</p>
 
+
+<div class="form-panel" id="communionForm" hidden style="margin-top:24px">
+ <div class="card" style="text-align:center;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#effaff,#fff7fb,#fffdf0)!important;border:1px solid #b9e4f1!important">
+  <div class="eyebrow" style="color:#438eae">Célébration religieuse & familiale</div>
+  <h2 style="color:#438eae">LAM COMMUNION</h2>
+  <p class="lead">UNE CÉLÉBRATION PRÉPARÉE AVEC DOUCEUR ET ÉLÉGANCE</p>
+  <p>Parlez-nous de votre première communion et des services souhaités pour cette journée spéciale.</p>
+  <p style="font-size:1.35rem;letter-spacing:.3em">🩵 💛 🩷</p>
+ </div>
+ <form class="form" action="https://formspree.io/f/mjyrvqjv" method="POST">
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+  <input type="hidden" name="_subject" value="LAM ÉVÉNEMENTIEL & EVENTS | DEMANDE — LAM COMMUNION">
+  <input type="hidden" name="_template" value="box">
+  <input type="hidden" name="Département" value="LAM COMMUNION">
+  <div class="form-section">
+   <h3 style="color:#438eae">01 — INFORMATIONS DU PARENT / RESPONSABLE</h3>
+   <div class="grid grid2">
+    <div class="field"><label>Nom complet du parent / responsable *</label><input name="Nom du parent ou responsable" type="text" autocomplete="name" required></div>
+    <div class="field"><label>Téléphone / WhatsApp *</label><input name="Téléphone" type="tel" autocomplete="tel" required></div>
+    <div class="field"><label>Adresse e-mail *</label><input name="E-mail" type="email" autocomplete="email" required></div>
+   </div>
+  </div>
+  <div class="form-section">
+   <h3 style="color:#438eae">02 — INFORMATIONS SUR L’ENFANT ET LA CÉRÉMONIE</h3>
+   <div class="grid grid2">
+    <div class="field"><label>Prénom et nom de l’enfant *</label><input name="Nom de l’enfant" type="text" required></div>
+    <div class="field"><label>Date de la communion *</label><input name="Date de la communion" type="date" required></div>
+    <div class="field"><label>Église / lieu de la cérémonie</label><input name="Église ou lieu de cérémonie" type="text"></div>
+    <div class="field"><label>Lieu de la réception (si prévu)</label><input name="Lieu de réception" type="text"></div>
+    <div class="field"><label>Nombre estimé d’invités</label><input name="Nombre d’invités" type="number" min="1"></div>
+   </div>
+  </div>
+  <div class="form-section">
+   <h3 style="color:#438eae">03 — SERVICES SOUHAITÉS</h3>
+   <div class="checks">
+    <label class="check"><input type="checkbox" name="Services souhaités[]" value="Organisation et coordination"> Organisation et coordination</label>
+    <label class="check"><input type="checkbox" name="Services souhaités[]" value="Décoration"> Décoration</label>
+    <label class="check"><input type="checkbox" name="Services souhaités[]" value="Service traiteur"> Service traiteur</label>
+    <label class="check"><input type="checkbox" name="Services souhaités[]" value="Gâteau et pâtisserie"> Gâteau et pâtisserie</label>
+    <label class="check"><input type="checkbox" name="Services souhaités[]" value="Photographie"> Photographie</label>
+    <label class="check"><input type="checkbox" name="Services souhaités[]" value="Location de matériel"> Location de matériel</label>
+   </div>
+  </div>
+  <div class="form-section">
+   <h3 style="color:#438eae">04 — STYLE & BUDGET</h3>
+   <div class="grid grid2">
+    <div class="field"><label>Couleurs souhaitées</label><select name="Palette de couleurs"><option value="">Sélectionner</option><option>Bleu ciel, jaune doux et rose doux</option><option>Autre palette (préciser dans les notes)</option></select></div>
+    <div class="field"><label>Budget estimé</label><input name="Budget estimé" type="text" placeholder="Indiquez votre budget et la devise"></div>
+   </div>
+   <div class="field"><label>Thème, inspirations ou demandes particulières</label><textarea name="Détails et inspirations" rows="4"></textarea></div>
+  </div>
+  <div class="form-section">
+   <h3 style="color:#438eae">05 — CONFIRMATION</h3>
+   <label class="check"><input type="checkbox" name="Confirmation" value="Je confirme l’exactitude des informations et suis le parent ou responsable autorisé." required> Je confirme l’exactitude des informations et être le parent ou responsable autorisé. *</label>
+   <p class="small">L’envoi de ce formulaire constitue une demande de renseignements et de devis, et non une réservation confirmée. LAM vous contactera pour discuter des détails.</p>
+   <button class="btn primary" type="submit" style="background:#438eae!important;border-color:#438eae!important">Envoyer ma demande — LAM COMMUNION</button>
+  </div>
+ </form>
+</div>
 
 <div class="form-panel" id="photographyForm" hidden style="margin-top:24px">
  <div class="card lam-photo-form-intro">
